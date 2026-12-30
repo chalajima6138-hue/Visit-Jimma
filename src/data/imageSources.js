@@ -77,7 +77,7 @@ export const IMAGE_SOURCES = {
   },
   '/images/jimma-avenue.jpg': {
     filename: 'jimma-avenue.jpg',
-    destinationName: 'Jimma Tree-Lined Avenue',
+    destinationName: 'Jimma street at night',
     sourceUrl:
       'https://commons.wikimedia.org/wiki/File:Street,_Jimma,_Ethiopia_(16770642657).jpg',
     attribution: 'Rod Waddington (Wikimedia Commons)',
@@ -86,7 +86,7 @@ export const IMAGE_SOURCES = {
   },
   '/images/jimma-botanical.jpg': {
     filename: 'jimma-botanical.jpg',
-    destinationName: 'Jimma Botanical Flora',
+    destinationName: 'Path at dusk, Jimma',
     sourceUrl:
       'https://commons.wikimedia.org/wiki/File:Jimma,_Ethiopia_(10133674324).jpg',
     attribution: 'Rod Waddington (Wikimedia Commons)',
@@ -95,7 +95,7 @@ export const IMAGE_SOURCES = {
   },
   '/images/jimma-market-craft.jpg': {
     filename: 'jimma-market-craft.jpg',
-    destinationName: 'Jimma Market Craft Traditions',
+    destinationName: 'Toothbrush seller, Jimma',
     sourceUrl:
       'https://commons.wikimedia.org/wiki/File:Ethiopian_Toothbrushes,_Jimma_(16766458464).jpg',
     attribution: 'Rod Waddington (Wikimedia Commons)',
@@ -191,3 +191,11 @@ export const IMAGE_SOURCES = {
 export function getImageSource(imagePath) {
   return IMAGE_SOURCES[imagePath] || null
 }
+
+/** Files only 500px wide. They are never displayed larger than they can carry. */
+export const SMALL_IMAGES = new Set([
+  '/images/abba-jifar-palace.jpg',
+  '/images/abba-jifar-architecture.jpg',
+  '/images/jimma-awetu-area.jpg',
+  '/images/jimma-university-gate.jpg',
+])

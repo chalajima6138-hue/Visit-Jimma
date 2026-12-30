@@ -1,239 +1,145 @@
-import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { NavLink, useLocation } from 'react-router-dom'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import Logo from './Logo'
 import { NAV_ITEMS } from '../data/navigation'
 
-/**
- * Global responsive navigation bar.
- * Starts transparent when `transparentTop` is true and transitions
- * smoothly to a solid surface on scroll or when the mobile menu opens.
- */
-function Navbar({ transparentTop = false }) {
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [openForPath, setOpenForPath] = useState(null)
-  const [desktopDropdown, setDesktopDropdown] = useState(null)
+const inDestinations = (path) =>
+  path.startsWith('/destinations') || path === '/jimma-city' || path === '/jimma-zone'
+
+/** Site header. Sits on the sky of the home hero, turns white once scrolled. */
+function Navbar() {
+  const [scrolled, setScrolled] = useState(false)
+  const [openAt, setOpenAt] = useState(null) // path the mobile menu was opened on
+  const [submenu, setSubmenu] = useState(false)
+  const submenuRef = useRef(null)
   const { pathname } = useLocation()
 
-  const mobileOpen = openForPath === pathname
+  const isHome = pathname === '/'
+  const menuOpen = openAt === pathname
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 36)
-    }
-
-    handleScroll()
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Close mobile menu and dropdowns on Escape key and lock body scroll while open
   useEffect(() => {
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        setOpenForPath(null)
-        setDesktopDropdown(null)
-      }
+    document.body.style.overflow = menuOpen ? 'hidden' : ''
+    const onKey = (event) => {
+      if (event.key !== 'Escape') return
+      setOpenAt(null)
+      setSubmenu(false)
     }
-
-    if (mobileOpen) {
-      document.body.style.overflow = 'hidden'
-      window.addEventListener('keydown', handleKeyDown)
-    } else {
-      document.body.style.overflow = ''
-      window.addEventListener('keydown', handleKeyDown)
+    const onPointer = (event) => {
+      if (!submenuRef.current?.contains(event.target)) setSubmenu(false)
     }
-
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('pointerdown', onPointer)
     return () => {
       document.body.style.overflow = ''
-      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('pointerdown', onPointer)
     }
-  }, [mobileOpen])
+  }, [menuOpen])
 
-  const useTransparentStyle = transparentTop && !isScrolled && !mobileOpen
-
-  const headerPositionClass = transparentTop
-    ? 'fixed top-0 inset-x-0 z-50'
-    : 'sticky top-0 z-50'
-
-  const headerSurfaceClass = useTransparentStyle
-    ? 'bg-gradient-to-b from-forest/75 via-forest/40 to-transparent border-b border-white/10'
-    : 'bg-white/95 backdrop-blur-md border-b border-border shadow-xs'
+  const solid = scrolled || menuOpen || !isHome
+  const linkClass = (active) =>
+    `inline-flex min-h-11 items-center gap-1 px-3 font-medium decoration-2 underline-offset-8 hover:underline ${
+      active ? 'underline decoration-cherry' : ''
+    }`
 
   return (
     <header
-      className={`${headerPositionClass} ${headerSurfaceClass} transition-all duration-300`}
+      className={`${isHome ? 'fixed' : 'sticky'} inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        solid ? 'bg-white' : 'bg-transparent'
+      } ${scrolled && !menuOpen ? 'shadow-[0_1px_0_var(--color-line)]' : ''}`}
     >
-      <div className="container-editorial flex items-center justify-between h-18 sm:h-20">
-        <Logo variant={useTransparentStyle ? 'light' : 'dark'} showTagline />
+      <div className="wrap flex h-[4.5rem] items-center justify-between md:h-20">
+        <Logo />
 
-        {/* Desktop Navigation */}
-        <nav
-          aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-1 xl:gap-2"
-        >
-          {NAV_ITEMS.map((item) => {
-            const hasChildren = Boolean(item.children?.length)
-            const isSubRouteActive =
-              hasChildren &&
-              (pathname.startsWith('/destinations') ||
-                pathname === '/jimma-city' ||
-                pathname === '/jimma-zone')
-
-            return (
-              <div
-                key={item.to}
-                className="relative"
-                onMouseEnter={() => hasChildren && setDesktopDropdown(item.label)}
-                onMouseLeave={() => hasChildren && setDesktopDropdown(null)}
-              >
-                <NavLink
-                  to={item.to}
-                  end={item.to === '/'}
-                  onClick={() => setDesktopDropdown(null)}
-                  className={({ isActive }) => {
-                    const active = isActive || isSubRouteActive
-                    const base =
-                      'relative inline-flex items-center gap-1 px-3 py-2 text-[13px] xl:text-sm font-medium tracking-wide transition-colors duration-200 group'
-                    if (useTransparentStyle) {
-                      return `${base} ${
-                        active ? 'text-gold' : 'text-white/90 hover:text-white'
-                      }`
-                    }
-                    return `${base} ${
-                      active
-                        ? 'text-forest font-semibold'
-                        : 'text-ink/80 hover:text-forest'
-                    }`
-                  }}
+        <nav aria-label="Main" className="hidden items-center lg:flex">
+          {NAV_ITEMS.map((item) =>
+            item.children ? (
+              <div key={item.label} ref={submenuRef} className="relative">
+                <button
+                  type="button"
+                  aria-expanded={submenu}
+                  onClick={() => setSubmenu((open) => !open)}
+                  className={linkClass(inDestinations(pathname))}
                 >
-                  {({ isActive }) => {
-                    const active = isActive || isSubRouteActive
-                    return (
-                      <>
-                        <span>{item.label}</span>
-                        {hasChildren && (
-                          <ChevronDown className="w-3.5 h-3.5 opacity-75" aria-hidden="true" />
-                        )}
-                        <span
-                          aria-hidden="true"
-                          className={`absolute left-3 right-3 bottom-1 h-[2px] rounded-full transition-transform duration-300 origin-left ${
-                            useTransparentStyle ? 'bg-gold' : 'bg-forest'
-                          } ${
-                            active
-                              ? 'scale-x-100'
-                              : 'scale-x-0 group-hover:scale-x-100'
-                          }`}
-                        />
-                      </>
-                    )
-                  }}
-                </NavLink>
-
-                {hasChildren && desktopDropdown === item.label && (
-                  <div className="absolute left-0 top-full pt-2 w-56 z-50">
-                    <div className="bg-white rounded-md border border-border shadow-lg py-2">
-                      {item.children.map((sub) => (
+                  {item.label}
+                  <ChevronDown className={`size-4 transition-transform duration-200 ${submenu ? 'rotate-180' : ''}`} aria-hidden="true" />
+                </button>
+                {submenu && (
+                  <ul className="absolute left-0 top-full w-60 rounded-[4px] bg-white py-2 shadow-[0_18px_50px_-12px_rgb(20_38_27/0.35)]">
+                    {item.children.map((sub) => (
+                      <li key={sub.to}>
                         <NavLink
-                          key={sub.to}
                           to={sub.to}
                           end
-                          onClick={() => setDesktopDropdown(null)}
-                          className={({ isActive }) =>
-                            `block px-4 py-2.5 text-sm transition-colors ${
-                              isActive
-                                ? 'bg-surface text-forest font-semibold'
-                                : 'text-ink/85 hover:bg-cream hover:text-forest'
-                            }`
-                          }
+                          viewTransition
+                          onClick={() => setSubmenu(false)}
+                          className="block px-5 py-2.5 font-medium hover:bg-mist aria-[current=page]:text-cherry"
                         >
                           {sub.label}
                         </NavLink>
-                      ))}
-                    </div>
-                  </div>
+                      </li>
+                    ))}
+                  </ul>
                 )}
               </div>
-            )
-          })}
+            ) : (
+              <NavLink key={item.to} to={item.to} viewTransition className={({ isActive }) => linkClass(isActive)}>
+                {item.label}
+              </NavLink>
+            ),
+          )}
         </nav>
 
-        {/* Mobile Hamburger Toggle */}
         <button
           type="button"
-          onClick={() =>
-            setOpenForPath((prev) => (prev === pathname ? null : pathname))
-          }
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-navigation-drawer"
-          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className={`lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border transition-colors duration-200 cursor-pointer ${
-            useTransparentStyle
-              ? 'border-white/30 text-white hover:bg-white/10'
-              : 'border-border text-forest hover:bg-surface'
-          }`}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          onClick={() => setOpenAt(menuOpen ? null : pathname)}
+          className="-mr-3 inline-flex min-h-12 items-center gap-2 px-3 font-semibold lg:hidden"
         >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          {menuOpen ? 'Close' : 'Menu'}
+          {menuOpen ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
         </button>
       </div>
 
-      {/* Mobile Navigation Drawer */}
-      <div
-        id="mobile-navigation-drawer"
-        className={`lg:hidden overflow-y-auto transition-all duration-300 bg-white border-b border-border ${
-          mobileOpen
-            ? 'max-h-[85vh] opacity-100'
-            : 'max-h-0 opacity-0 pointer-events-none border-b-0 overflow-hidden'
-        }`}
-      >
-        <nav
-          aria-label="Mobile Navigation"
-          className="container-editorial py-5 flex flex-col divide-y divide-border/70"
-        >
-          {NAV_ITEMS.map((item) => (
-            <div key={item.to} className="py-1">
-              <NavLink
-                to={item.to}
-                end={item.to === '/'}
-                onClick={() => setOpenForPath(null)}
-                className={({ isActive }) =>
-                  `py-3 px-2 text-base font-medium transition-colors flex items-center justify-between ${
-                    isActive
-                      ? 'text-forest font-semibold bg-surface/70 rounded-sm'
-                      : 'text-ink/85 hover:text-forest'
-                  }`
-                }
-              >
-                {({ isActive }) => (
-                  <>
-                    <span>{item.label}</span>
-                    {isActive && (
-                      <span
-                        className="w-1.5 h-1.5 rounded-full bg-gold"
-                        aria-hidden="true"
-                      />
-                    )}
-                  </>
+      {menuOpen && (
+        <nav id="mobile-menu" aria-label="Main" className="h-[calc(100svh-4.5rem)] overflow-y-auto bg-white lg:hidden">
+          <ul className="wrap py-6">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.label} className="border-b border-line py-1">
+                <NavLink
+                  to={item.to}
+                  end
+                  viewTransition
+                  onClick={() => setOpenAt(null)}
+                  className="block py-3 font-display text-3xl aria-[current=page]:text-cherry"
+                >
+                  {item.label}
+                </NavLink>
+                {item.children && (
+                  <ul className="flex flex-wrap gap-x-6 pb-3">
+                    {item.children.slice(1).map((sub) => (
+                      <li key={sub.to}>
+                        <NavLink to={sub.to} end viewTransition onClick={() => setOpenAt(null)} className="inline-flex min-h-11 items-center font-medium text-muted aria-[current=page]:text-cherry">
+                          {sub.label}
+                        </NavLink>
+                      </li>
+                    ))}
+                  </ul>
                 )}
-              </NavLink>
-              {item.children && (
-                <div className="pl-4 pb-2 flex flex-wrap gap-2">
-                  {item.children.slice(1).map((sub) => (
-                    <Link
-                      key={sub.to}
-                      to={sub.to}
-                      onClick={() => setOpenForPath(null)}
-                      className="text-xs px-3 py-1.5 rounded-sm bg-cream border border-border text-forest hover:border-gold"
-                    >
-                      {sub.label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
+              </li>
+            ))}
+          </ul>
         </nav>
-      </div>
+      )}
     </header>
   )
 }

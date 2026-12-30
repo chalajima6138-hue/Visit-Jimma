@@ -1,172 +1,92 @@
-import { useCallback, useMemo, useState } from 'react'
-import { Camera, ExternalLink } from 'lucide-react'
-import MainLayout from '../layouts/MainLayout'
+import { useMemo, useState } from 'react'
 import PageHero from '../components/PageHero'
-import GalleryGrid from '../components/GalleryGrid'
+import Chips from '../components/Chips'
 import ImageLightbox from '../components/ImageLightbox'
 import Button from '../components/Button'
+import { useLightbox } from '../hooks/useLightbox'
 import { FULL_GALLERY_ITEMS, GALLERY_CATEGORIES } from '../data/gallery'
 import { IMAGE_SOURCES } from '../data/imageSources'
 
 function GalleryPage() {
-  const [selectedCategory, setSelectedCategory] = useState('All')
-  const [lightboxIndex, setLightboxIndex] = useState(null)
-
-  const filteredItems = useMemo(() => {
-    if (selectedCategory === 'All') return FULL_GALLERY_ITEMS
-    return FULL_GALLERY_ITEMS.filter((item) =>
-      item.categories.includes(selectedCategory),
-    )
-  }, [selectedCategory])
-
-  const handleClose = useCallback(() => setLightboxIndex(null), [])
-  const handlePrev = useCallback(
-    () =>
-      setLightboxIndex((prev) =>
-        prev === null
-          ? null
-          : (prev - 1 + filteredItems.length) % filteredItems.length,
-      ),
-    [filteredItems.length],
+  const [category, setCategory] = useState('All')
+  const items = useMemo(
+    () => FULL_GALLERY_ITEMS.filter((item) => category === 'All' || item.categories.includes(category)),
+    [category],
   )
-  const handleNext = useCallback(
-    () =>
-      setLightboxIndex((prev) =>
-        prev === null ? null : (prev + 1) % filteredItems.length,
-      ),
-    [filteredItems.length],
-  )
-
-  const attributionEntries = useMemo(() => Object.values(IMAGE_SOURCES), [])
+  const lightbox = useLightbox(items)
 
   return (
-    <MainLayout>
+    <>
       <PageHero
-        eyebrow="Visual Archive"
-        title="Jimma Through Our Lens"
-        description="Explore verified photographs of Jimma City, Abba Jifar Palace, Lake Boye, coffee roasting ceremonies, markets, and surrounding countryside landscapes."
-        image="/images/jimma-street-life.jpg"
-        imageAlt="Everyday life and sunlit street in Jimma, Ethiopia"
+        title="Gallery"
+        description="Streets, markets, coffee and hills. Select a photo to see it larger and read who took it."
         breadcrumbs={[{ label: 'Gallery' }]}
       />
 
-      <section className="section-space-sm bg-cream">
-        <div className="container-editorial space-y-8">
-          {/* Category Filter Chips */}
-          <div className="flex flex-wrap items-center gap-2">
-            {GALLERY_CATEGORIES.map((category) => (
-              <button
-                key={category}
-                type="button"
-                onClick={() => {
-                  setSelectedCategory(category)
-                  setLightboxIndex(null)
-                }}
-                className={`px-3.5 py-2 rounded-sm text-xs font-medium border transition-colors cursor-pointer ${
-                  selectedCategory === category
-                    ? 'bg-forest text-white border-forest'
-                    : 'bg-white text-ink border-border hover:border-gold'
-                }`}
-              >
-                {category}
-              </button>
+      <section className="wrap section-tight">
+        <Chips label="Photo category" options={GALLERY_CATEGORIES} value={category} onChange={setCategory} />
+        {items.length > 0 ? (
+          <ul className="mt-12 columns-1 gap-8 sm:columns-2 lg:columns-3">
+            {items.map((item, index) => (
+              <li key={item.id} className="mb-10 break-inside-avoid">
+                <button type="button" onClick={() => lightbox.open(index)} className="group block w-full text-left">
+                  <span className="photo block">
+                    <img src={item.src} alt={item.alt} loading="lazy" className="h-auto! transition-transform duration-700 ease-out-expo group-hover:scale-[1.02]" />
+                  </span>
+                  <span className="mt-3 block font-semibold">{item.title}</span>
+                  <span className="block text-[0.9375rem] text-muted">{item.location}</span>
+                </button>
+              </li>
             ))}
-          </div>
-
-          {filteredItems.length > 0 ? (
-            <GalleryGrid items={filteredItems} onSelect={setLightboxIndex} />
-          ) : (
-            <div className="bg-white border border-border rounded-md p-10 text-center max-w-2xl mx-auto space-y-4">
-              <div className="w-12 h-12 rounded-full bg-cream border border-border flex items-center justify-center mx-auto text-coffee">
-                <Camera className="w-5 h-5" aria-hidden="true" />
-              </div>
-              <h2 className="heading-sub">
-                Verified {selectedCategory} Photography Pending Licensing
-              </h2>
-              <p className="text-sm text-muted leading-relaxed">
-                To uphold image authenticity across Jimma Zone, we do not
-                substitute waterfalls or landscapes from other regions. Licensed
-                photographs of {selectedCategory.toLowerCase()} across Seka
-                Chekorsa, Gomma, Gera, Dedo, and Sokoru will be added once
-                verified local imagery is cleared for publication.
-              </p>
-              <Button variant="primary" onClick={() => setSelectedCategory('All')}>
-                View All Verified Photographs
-              </Button>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* Transparent Image Attribution Registry */}
-      <section className="section-space-sm bg-white border-t border-border">
-        <div className="container-editorial space-y-6">
-          <div className="max-w-2xl">
-            <p className="text-eyebrow text-coffee mb-2">Source Transparency</p>
-            <h2 className="heading-section mb-2">
-              Image Attribution &amp; Licensing Registry
-            </h2>
-            <p className="text-sm text-muted">
-              Every photograph published on Visit Jimma includes creator credit,
-              license terms, and source reference.
+          </ul>
+        ) : (
+          <div className="py-16">
+            <h2 className="t-section">No photos in this category yet</h2>
+            <p className="t-body mt-4 max-w-[56ch] text-muted">
+              We only show photographs taken here, and none in this category are
+              cleared for publication yet. If you have one to share, write to us.
             </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button onClick={() => setCategory('All')}>Show all photos</Button>
+              <Button variant="outline" to="/contact">Contact us</Button>
+            </div>
           </div>
-
-          <div className="overflow-x-auto border border-border rounded-md">
-            <table className="w-full text-left text-xs sm:text-sm border-collapse">
-              <thead className="bg-surface text-forest uppercase text-[11px] tracking-wider">
-                <tr>
-                  <th className="py-3 px-4 border-b border-border">Subject</th>
-                  <th className="py-3 px-4 border-b border-border">File</th>
-                  <th className="py-3 px-4 border-b border-border">Creator / Source</th>
-                  <th className="py-3 px-4 border-b border-border">License</th>
-                  <th className="py-3 px-4 border-b border-border">Reference</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border bg-white">
-                {attributionEntries.map((entry) => (
-                  <tr key={entry.filename} className="hover:bg-cream/50">
-                    <td className="py-2.5 px-4 font-medium text-ink">
-                      {entry.destinationName}
-                    </td>
-                    <td className="py-2.5 px-4 font-mono text-xs text-muted">
-                      {entry.filename}
-                    </td>
-                    <td className="py-2.5 px-4 text-muted">{entry.attribution}</td>
-                    <td className="py-2.5 px-4 text-forest font-medium">
-                      {entry.license}
-                    </td>
-                    <td className="py-2.5 px-4">
-                      {entry.sourceUrl.startsWith('http') ? (
-                        <a
-                          href={entry.sourceUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-coffee hover:text-forest underline"
-                        >
-                          <span>Commons</span>
-                          <ExternalLink className="w-3 h-3" />
-                        </a>
-                      ) : (
-                        <span className="text-muted">Editorial</span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        )}
       </section>
 
-      <ImageLightbox
-        items={filteredItems}
-        activeIndex={lightboxIndex}
-        onClose={handleClose}
-        onPrev={handlePrev}
-        onNext={handleNext}
-      />
-    </MainLayout>
+      <section id="credits" className="wrap section-tight">
+        <h2 className="t-section">Photo credits</h2>
+        <div className="mt-8 overflow-x-auto" tabIndex={0} role="region" aria-label="Photo credits table">
+          <table className="w-full min-w-[40rem] text-left">
+            <thead>
+              <tr className="border-b border-ink">
+                <th scope="col" className="py-3 pr-6 font-semibold">Photo</th>
+                <th scope="col" className="py-3 pr-6 font-semibold">Creator</th>
+                <th scope="col" className="py-3 pr-6 font-semibold">License</th>
+                <th scope="col" className="py-3 font-semibold">Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Object.values(IMAGE_SOURCES).map((entry) => (
+                <tr key={entry.filename} className="border-b border-line text-muted">
+                  <td className="py-3 pr-6 text-ink">{entry.destinationName}</td>
+                  <td className="py-3 pr-6">{entry.attribution}</td>
+                  <td className="py-3 pr-6">{entry.license}</td>
+                  <td className="py-3">
+                    {entry.sourceUrl.startsWith('http') ? (
+                      <a href={entry.sourceUrl} target="_blank" rel="noreferrer" className="link text-ink" aria-label={`Wikimedia Commons: ${entry.destinationName}`}>Wikimedia Commons</a>
+                    ) : (
+                      'Made for this site'
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <ImageLightbox {...lightbox.props} />
+    </>
   )
 }
 

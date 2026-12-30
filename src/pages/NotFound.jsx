@@ -1,28 +1,25 @@
-import MainLayout from '../layouts/MainLayout'
 import Button from '../components/Button'
+import Basketry from '../components/Basketry'
+import { usePageTitle } from '../hooks/usePageTitle'
 
-function NotFound() {
+function NotFound({
+  title = 'This page is not here',
+  message = 'The link may be old or mistyped. The destinations page lists every place we cover.',
+}) {
+  usePageTitle(title)
+
   return (
-    <MainLayout>
-      <section className="section-space bg-cream">
-        <div className="container-editorial max-w-2xl text-center space-y-5">
-          <p className="text-eyebrow text-coffee">404 · Page Not Found</p>
-          <h1 className="heading-section">This Trail Could Not Be Found</h1>
-          <p className="body-base text-muted">
-            The page you requested does not exist or may have moved. Explore our
-            destinations across Jimma City and Jimma Zone below.
-          </p>
-          <div className="flex flex-wrap justify-center gap-3 pt-2">
-            <Button variant="primary" to="/">
-              Back to Homepage
-            </Button>
-            <Button variant="secondary" to="/destinations">
-              Browse Destinations
-            </Button>
-          </div>
+    <section className="wrap section-tight grid items-center gap-12 md:grid-cols-2">
+      <div>
+        <h1 className="t-page">{title}</h1>
+        <p className="t-lead mt-6 max-w-[44ch] text-muted">{message}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button to="/destinations">See all destinations</Button>
+          <Button variant="outline" to="/">Go to the homepage</Button>
         </div>
-      </section>
-    </MainLayout>
+      </div>
+      <div className="photo aspect-square max-md:aspect-[3/2]"><Basketry seed="not-found" /></div>
+    </section>
   )
 }
 

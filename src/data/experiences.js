@@ -5,8 +5,7 @@
 export const EXPERIENCES = [
   {
     id: 'coffee-tourism',
-    title: 'Coffee Tourism',
-    subtitle: 'From Shade-Grown Cherry to Jebena',
+    title: 'Follow the coffee',
     description:
       'Follow the journey of southwestern Ethiopian coffee from shaded hillside gardens to traditional clay-pot roasting and freshly brewed buna.',
     image: '/images/coffee-ceremony-jebena.jpg',
@@ -17,8 +16,7 @@ export const EXPERIENCES = [
   },
   {
     id: 'cultural-experiences',
-    title: 'Cultural Experiences',
-    subtitle: 'Oromo Hospitality & Traditions',
+    title: 'Spend time with Oromo culture',
     description:
       'Engage with living Oromo heritage through community hospitality, handwoven cotton textiles, storytelling, and seasonal celebrations.',
     image: '/images/oromo-culture.jpg',
@@ -29,8 +27,7 @@ export const EXPERIENCES = [
   },
   {
     id: 'historical-exploration',
-    title: 'Historical Exploration',
-    subtitle: 'The Legacy of the Gibe Kingdoms',
+    title: 'Walk through royal Jimma',
     description:
       'Walk the grounds of Abba Jifar Palace and examine preserved woodwork and regional heirlooms at the Jimma Museum.',
     image: '/images/abba-jifar-architecture.jpg',
@@ -41,20 +38,18 @@ export const EXPERIENCES = [
   },
   {
     id: 'nature-sightseeing',
-    title: 'Nature & Sightseeing',
-    subtitle: 'Highlands, Wetlands & Flora',
+    title: 'Get out into the hills',
     description:
       'Explore Jimma’s evergreen hills, botanical greenery, and the calm waters of Lake Boye along the Awetu river valley.',
-    image: '/images/jimma-botanical.jpg',
-    alt: 'Lush flowering flora in the humid highland climate of Jimma, Ethiopia',
+    image: '/images/lake-boye.jpg',
+    alt: 'Still water and reeds at Lake Boye near Jimma',
     to: '/destinations/lake-boye',
     featured: false,
     relatedSlugs: ['lake-boye', 'belete-gera-forest', 'dungee-lake-dedo'],
   },
   {
     id: 'local-food-traditions',
-    title: 'Local Food & Traditions',
-    subtitle: 'Shared Plates & Regional Flavors',
+    title: 'Eat from a shared plate',
     description:
       'Experience regional Oromo and Ethiopian culinary traditions centered on communal meals, fresh dairy, local grains, and spiced stews.',
     image: '/images/jimma-highlands-farming.jpg',
@@ -65,12 +60,11 @@ export const EXPERIENCES = [
   },
   {
     id: 'community-experiences',
-    title: 'Community Experiences',
-    subtitle: 'Artisans & Everyday Markets',
+    title: 'Meet makers and traders',
     description:
       'Meet local craftspeople and traders across Jimma’s open markets, discovering natural woodcraft, woven goods, and warm daily encounters.',
     image: '/images/jimma-market-craft.jpg',
-    alt: 'Local vendor selling traditional natural crafts in Jimma, Ethiopia',
+    alt: 'A boy selling traditional toothbrush sticks in Jimma',
     to: '/destinations/jimma-central-market',
     featured: false,
     relatedSlugs: ['jimma-central-market', 'jimma-creative-hub'],
@@ -80,7 +74,7 @@ export const EXPERIENCES = [
 export const ALL_EXPERIENCES = [
   {
     id: 'coffee-farm-experiences',
-    title: 'Coffee Farm & Forest Walks',
+    title: 'Walk a coffee farm',
     category: 'Coffee',
     image: '/images/jimma-coffee-farm.jpg',
     alt: 'Ripe red coffee cherries on shaded trees in Jimma highlands',
@@ -90,8 +84,8 @@ export const ALL_EXPERIENCES = [
   },
   {
     id: 'traditional-coffee-ceremonies',
-    title: 'Traditional Ethiopian Coffee Ceremonies',
-    category: 'Coffee & Culture',
+    title: 'Join a coffee ceremony',
+    category: 'Coffee and culture',
     image: '/images/coffee-ceremony-jebena.jpg',
     alt: 'Ethiopian clay jebena pot and coffee cups',
     description:
@@ -100,7 +94,7 @@ export const ALL_EXPERIENCES = [
   },
   {
     id: 'historical-exploration-full',
-    title: 'Historical & Royal Heritage Exploration',
+    title: 'Visit the palace and museum',
     category: 'Heritage',
     image: '/images/abba-jifar-palace.jpg',
     alt: 'Abba Jifar Palace in Jiren, Jimma',
@@ -110,7 +104,7 @@ export const ALL_EXPERIENCES = [
   },
   {
     id: 'waterfall-exploration',
-    title: 'Waterfall Exploration Across Jimma Zone',
+    title: 'Find the waterfalls',
     category: 'Nature',
     image: null,
     alt: 'Waterfalls across Seka Chekorsa, Gomma, Dedo, Manna, and Sokoru',
@@ -120,17 +114,17 @@ export const ALL_EXPERIENCES = [
   },
   {
     id: 'forest-experiences',
-    title: 'Afromontane Forest Immersion',
+    title: 'Hike the Belete-Gera forest',
     category: 'Nature',
-    image: '/images/jimma-botanical.jpg',
-    alt: 'Lush forest greenery in Jimma Zone',
+    image: '/images/jimma-hero-landscape.jpg',
+    alt: 'Forested green hills in the highlands around Jimma',
     description:
       'Explore parts of the Belete-Gera Forest Priority Area—home to towering indigenous trees, wild coffee understory, woodland birds, and forest honey.',
     relatedSlugs: ['belete-gera-forest', 'gera-natural-wonders'],
   },
   {
     id: 'oromo-cultural-experiences',
-    title: 'Oromo Cultural Experiences',
+    title: 'Hear Oromo music and stories',
     category: 'Culture',
     image: '/images/oromo-culture.jpg',
     alt: 'Traditional Oromo woven garments and cultural hospitality',
@@ -140,37 +134,37 @@ export const ALL_EXPERIENCES = [
   },
   {
     id: 'local-food-experiences',
-    title: 'Local Food & Culinary Hospitality',
+    title: 'Share a local meal',
     category: 'Culture',
     image: '/images/jimma-central-market.jpg',
-    alt: 'Fresh produce and ingredients in Jimma Central Market',
+    alt: 'A basket of eggs for sale beside a blue wall in Jimma',
     description:
       'Sample wholesome regional dishes built on teff, enset, local spices, highland honey, and dairy alongside warm Jimma hospitality.',
     relatedSlugs: ['jimma-central-market', 'coffee-cup-plaza'],
   },
   {
     id: 'photography-sightseeing',
-    title: 'Photography & Urban Sightseeing',
-    category: 'City & Landscape',
-    image: '/images/jimma-avenue.jpg',
-    alt: 'Tree-lined street and daylight scenery in Jimma',
+    title: 'Photograph the city',
+    category: 'City and landscape',
+    image: '/images/jimma-merkato.jpg',
+    alt: 'Street and buildings in the Merkato area of Jimma',
     description:
       'Pair morning views from Jiren Hill and misty Lake Boye wetlands with afternoon walks along Jimma’s modern Awetu riverside and corridor plazas.',
     relatedSlugs: ['awetu-riverside-park', 'jimma-city-corridor', 'lake-boye'],
   },
   {
     id: 'community-tourism-full',
-    title: 'Community & Artisan Tourism',
+    title: 'Meet weavers and woodcarvers',
     category: 'Community',
     image: '/images/jimma-market-craft.jpg',
-    alt: 'Local crafts in Jimma market',
+    alt: 'A boy selling traditional toothbrush sticks in Jimma',
     description:
       'Connect with basket weavers, woodcarvers, market vendors, and young creators working inside the restored Jimma Creative Hub.',
     relatedSlugs: ['jimma-creative-hub', 'jimma-central-market'],
   },
   {
     id: 'nature-outdoor-activities',
-    title: 'Lakes, Wetlands & Highland Views',
+    title: 'Watch birds at Lake Boye',
     category: 'Nature',
     image: '/images/lake-boye.jpg',
     alt: 'Calm reeds and waterbirds at Lake Boye',

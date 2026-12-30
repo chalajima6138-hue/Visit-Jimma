@@ -1,293 +1,122 @@
-import { useMemo } from 'react'
-import { Building2, Coffee, Compass, Landmark, MapPin, Sparkles } from 'lucide-react'
-import MainLayout from '../layouts/MainLayout'
+import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import DestinationCard from '../components/DestinationCard'
 import DestinationMap from '../components/DestinationMap'
 import Button from '../components/Button'
 import { ALL_DESTINATIONS } from '../data/destinations'
-import { FULL_GALLERY_ITEMS } from '../data/gallery'
+
+const CITY = ALL_DESTINATIONS.filter((d) => d.scope === 'Jimma City')
+const pick = (...slugs) => slugs.map((slug) => CITY.find((d) => d.slug === slug))
+
+const HISTORIC = pick('abba-jifar-palace', 'jimma-museum', 'jimma-central-market').map((d) =>
+  d.slug === 'abba-jifar-palace'
+    ? { ...d, image: '/images/abba-jifar-architecture.jpg', alt: 'Timber upper gallery of Abba Jifar Palace' }
+    : d,
+)
+const MODERN = pick(
+  'galma-shanan-gibe',
+  'awetu-riverside-park',
+  'jimma-creative-hub',
+  'jimma-city-corridor',
+  'coffee-cup-plaza',
+  'tsehay-abebe-shenen-gibe-square',
+)
+const COFFEE = pick('coffee-pot-monument', 'coffee-cup-plaza', 'galma-shanan-gibe')
+const CITY_CENTER = [7.683, 36.85]
 
 function JimmaCity() {
-  const cityDestinations = useMemo(
-    () => ALL_DESTINATIONS.filter((item) => item.scope === 'Jimma City'),
-    [],
-  )
-
-  const historicalJimma = useMemo(
-    () =>
-      cityDestinations.filter((item) =>
-        ['abba-jifar-palace', 'jimma-museum', 'jimma-central-market'].includes(
-          item.slug,
-        ),
-      ),
-    [cityDestinations],
-  )
-
-  const modernJimma = useMemo(
-    () =>
-      cityDestinations.filter((item) =>
-        [
-          'galma-shanan-gibe',
-          'coffee-cup-plaza',
-          'tsehay-abebe-shenen-gibe-square',
-          'awetu-riverside-park',
-          'jimma-city-corridor',
-          'jimma-creative-hub',
-        ].includes(item.slug),
-      ),
-    [cityDestinations],
-  )
-
-  const coffeeCity = useMemo(
-    () =>
-      cityDestinations.filter((item) =>
-        ['coffee-pot-monument', 'coffee-cup-plaza', 'galma-shanan-gibe'].includes(
-          item.slug,
-        ),
-      ),
-    [cityDestinations],
-  )
-
-  const cityGallery = useMemo(
-    () =>
-      FULL_GALLERY_ITEMS.filter((item) =>
-        item.categories.includes('Jimma City'),
-      ).slice(0, 6),
-    [],
-  )
-
   return (
-    <MainLayout>
+    <>
       <PageHero
-        eyebrow="Urban & Heritage Hub"
-        title="Discover Jimma City"
-        description="A city where rich heritage, coffee culture, and modern development meet."
+        title="Jimma City"
+        description="An old royal and trading city that is rebuilding its streets. See the palace and the market, then the squares, riverside and cultural centre added since 2024."
         image="/images/abba-jifar-palace.jpg"
-        imageAlt="Historic Abba Jifar Palace overlooking Jimma City"
-        breadcrumbs={[
-          { label: 'Destinations', to: '/destinations' },
-          { label: 'Jimma City' },
-        ]}
+        imageAlt="Abba Jifar Palace compound on Jiren Hill"
+        breadcrumbs={[{ label: 'Destinations', to: '/destinations' }, { label: 'Jimma City' }]}
         actions={
           <>
-            <Button variant="gold" size="md" href="#modern-jimma">
-              Modern Jimma Highlights
-            </Button>
-            <Button variant="outlineLight" size="md" to="/jimma-zone">
-              Explore Surrounding Jimma Zone
-            </Button>
+            <Button href="#city-map">See the city map</Button>
+            <Button variant="outline" to="/jimma-zone">Leave the city</Button>
           </>
         }
       />
 
-      {/* Contrast Banner: Historical vs Modern */}
-      <section className="py-10 bg-white border-b border-border">
-        <div className="container-editorial grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-6 rounded-md bg-cream border border-border">
-            <p className="text-eyebrow text-coffee mb-2">A. Royal &amp; Civic Roots</p>
-            <h2 className="font-serif text-2xl font-semibold text-ink mb-2">
-              Historical Jimma
-            </h2>
-            <p className="text-sm text-muted leading-relaxed">
-              Anchored by 19th-century Jiren Hill architecture, regional royal
-              collections at Jimma Museum, and long-standing neighborhood trading
-              quarters in Merkato.
-            </p>
-          </div>
-          <div className="p-6 rounded-md bg-forest text-cream border border-forest">
-            <p className="text-eyebrow text-gold mb-2">B. 2024–2026 Urban Renewal</p>
-            <h2 className="font-serif text-2xl font-semibold text-white mb-2">
-              Modern Jimma
-            </h2>
-            <p className="text-sm text-cream/85 leading-relaxed">
-              Transformed by the 20-hectare Galma Shanan Gibe Cultural Centre
-              (inaugurated December 2026), Awetu Riverside parkland, widened
-              corridor boulevards, coffee-themed plazas, and the Jimma Creative Hub.
-            </p>
-          </div>
+      <section className="wrap section">
+        <h2 className="t-section">The historic city</h2>
+        <p className="t-lead mt-5 max-w-[56ch] text-muted">
+          King Abba Jifar II ruled the Kingdom of Jimma from Jiren Hill. His
+          palace, the museum and the Merkato trading quarter still tell that story.
+        </p>
+        <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {HISTORIC.map((d) => <DestinationCard key={d.slug} destination={d} />)}
         </div>
       </section>
 
-      {/* Section A: Historical Jimma */}
-      <section id="historical-jimma" className="section-space-sm bg-cream">
-        <div className="container-editorial space-y-8">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-eyebrow text-coffee mb-2">
-              <Landmark className="w-4 h-4" aria-hidden="true" />
-              <span>Section A · Historical Jimma</span>
-            </div>
-            <h2 className="heading-section mb-3">
-              Royal Heritage &amp; Historic Quarters
-            </h2>
-            <p className="body-base text-muted">
-              Explore the enduring landmarks of the Kingdom of Jimma and the
-              city&apos;s traditional commercial crossroads.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {historicalJimma.map((dest) => (
-              <DestinationCard key={dest.slug} destination={dest} showScopeBadge />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Section B: Modern Jimma */}
-      <section
-        id="modern-jimma"
-        className="section-space-sm bg-white border-y border-border"
-      >
-        <div className="container-editorial space-y-8">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-eyebrow text-coffee mb-2">
-              <Building2 className="w-4 h-4" aria-hidden="true" />
-              <span>Section B · Modern Jimma</span>
-            </div>
-            <h2 className="heading-section mb-3">
-              Newly Developed Landmarks, Corridors &amp; Public Spaces
-            </h2>
-            <p className="body-base text-muted">
-              Recent urban initiatives—from the Galma Shanan Gibe Cultural Centre
-              and Awetu Riverside Park to widened pedestrian corridors and the
-              restored Jimma Creative Hub—reflect contemporary Jimma. Historical
-              images are never substituted for newly completed infrastructure.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {modernJimma.map((dest) => (
-              <DestinationCard key={dest.slug} destination={dest} showScopeBadge />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Section C: Coffee City */}
-      <section id="coffee-city" className="section-space-sm bg-forest text-cream">
-        <div className="container-editorial space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-eyebrow text-gold mb-2">
-                <Coffee className="w-4 h-4" aria-hidden="true" />
-                <span>Section C · Coffee City</span>
-              </div>
-              <h2 className="heading-section text-white mb-3">
-                Coffee Monuments, Plazas &amp; Living Traditions
-              </h2>
-              <p className="body-base text-cream/85">
-                From the sculptural Coffee Pot Monument (giant jebena) to the
-                modern Coffee-Cup Plaza and the five traditional coffee houses at
-                Galma Shanan Gibe, coffee identity shapes Jimma&apos;s public spaces.
+      <section className="bg-mist">
+        <div className="wrap section grid gap-x-16 gap-y-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-28">
+              <h2 className="t-section">The new city</h2>
+              <p className="t-lead mt-5 max-w-[44ch] text-muted">
+                Wider pavements, a restored riverside and a 20-hectare cultural
+                centre have opened in the last few years. We don’t use old
+                photographs to show new places, so most of these have none yet.
               </p>
             </div>
-            <Button variant="gold" to="/experiences">
-              Explore Coffee Experiences
-            </Button>
           </div>
+          <ul className="lg:col-span-8">
+            {MODERN.map((d) => (
+              <li key={d.slug} className="border-b border-ink/20 first:border-t">
+                <Link to={`/destinations/${d.slug}`} viewTransition className="block py-7 transition-colors hover:text-cherry">
+                  <h3 className="text-[clamp(1.5rem,2.6vw,2.25rem)] leading-tight">{d.name}</h3>
+                  <p className="mt-2 max-w-[66ch] leading-relaxed text-muted">{d.shortDescription}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {coffeeCity.map((dest) => (
-              <div
-                key={dest.slug}
-                className="p-6 rounded-md bg-white/8 border border-white/15 flex flex-col justify-between space-y-4"
-              >
-                <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold">
-                    {dest.location}
-                  </span>
-                  <h3 className="font-serif text-xl font-semibold text-white mt-1 mb-2">
-                    {dest.name}
-                  </h3>
-                  <p className="text-sm text-cream/80 leading-relaxed">
-                    {dest.shortDescription}
-                  </p>
-                </div>
-                <Button variant="outlineLight" size="sm" to={`/destinations/${dest.slug}`}>
-                  View Landmark Details
-                </Button>
+      <section className="on-dark bg-cherry text-white">
+        <div className="wrap section">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <h2 className="t-section max-w-[16ch]">A city that builds monuments to coffee</h2>
+            <Button variant="light" to="/experiences">Coffee experiences</Button>
+          </div>
+          <div className="mt-14 grid gap-x-12 gap-y-10 md:grid-cols-3">
+            {COFFEE.map((d) => (
+              <div key={d.slug}>
+                <h3 className="t-item"><Link to={`/destinations/${d.slug}`} viewTransition className="underline decoration-1 underline-offset-[0.2em] hover:decoration-2">{d.name}</Link></h3>
+                <p className="mt-3 leading-relaxed text-blush">{d.shortDescription}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Section D: City Life & Lake Boye */}
-      <section id="city-life" className="section-space-sm bg-cream">
-        <div className="container-editorial grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-6 space-y-4">
-            <div className="inline-flex items-center gap-2 text-eyebrow text-coffee">
-              <Sparkles className="w-4 h-4" aria-hidden="true" />
-              <span>Section D · City Life &amp; Urban Nature</span>
-            </div>
-            <h2 className="heading-section">
-              Markets, Lakeside Mornings &amp; Community Gatherings
-            </h2>
-            <p className="body-base text-muted">
-              Daily life in Jimma pairs bustling morning spice and produce trade
-              at Merkato with quiet green retreats at Lake Boye wetland, leafy
-              university avenues, and evening coffee ceremonies shared with
-              neighbors.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Button variant="primary" to="/destinations/lake-boye">
-                Lake Boye Wetland
-              </Button>
-              <Button variant="secondary" to="/destinations/jimma-university-campus">
-                Jimma University Grounds
-              </Button>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-            {cityGallery.slice(0, 4).map((photo) => (
-              <div
-                key={photo.id}
-                className="relative aspect-[4/3] rounded-md overflow-hidden border border-border bg-surface group"
-              >
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-ink/80 to-transparent text-white">
-                  <p className="text-xs font-semibold">{photo.title}</p>
-                  <p className="text-[10px] text-gold flex items-center gap-1">
-                    <MapPin className="w-3 h-3" aria-hidden="true" />
-                    <span>{photo.location}</span>
-                  </p>
-                </div>
-              </div>
-            ))}
+      <section className="wrap section grid items-center gap-x-16 gap-y-10 lg:grid-cols-12">
+        <div className="photo aspect-[4/3] lg:col-span-7">
+          <img src="/images/jimma-street-life.jpg" alt="Black and white photograph of shopfronts on a street in Jimma" loading="lazy" />
+        </div>
+        <div className="lg:col-span-5">
+          <h2 className="t-section">Everyday Jimma</h2>
+          <p className="t-lead mt-5 max-w-[46ch] text-muted">
+            Mornings belong to the spice and produce traders in Merkato. For
+            quiet, go to Lake Boye or walk the university grounds. Evenings end
+            with coffee among neighbours.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button variant="outline" to="/destinations/lake-boye">Lake Boye</Button>
+            <Button variant="outline" to="/destinations/jimma-university-campus">University grounds</Button>
           </div>
         </div>
       </section>
 
-      {/* Section E: Jimma City Interactive Map */}
-      <section className="section-space-sm bg-white border-t border-border">
-        <div className="container-editorial space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <div className="inline-flex items-center gap-2 text-eyebrow text-coffee mb-2">
-                <Compass className="w-4 h-4" aria-hidden="true" />
-                <span>Section E · City Landmark Map</span>
-              </div>
-              <h2 className="heading-section">Navigate Jimma City</h2>
-            </div>
-            <Button variant="secondary" to="/gallery">
-              View Full City Gallery
-            </Button>
-          </div>
-          <DestinationMap
-            destinations={cityDestinations}
-            center={[7.678, 36.847]}
-            zoom={13}
-          />
-        </div>
+      <section id="city-map" className="wrap pb-[clamp(5rem,10vw,9.5rem)]">
+        <h2 className="t-section mb-8">Find your way around</h2>
+        <DestinationMap destinations={CITY} center={CITY_CENTER} zoom={13} />
       </section>
-    </MainLayout>
+    </>
   )
 }
 

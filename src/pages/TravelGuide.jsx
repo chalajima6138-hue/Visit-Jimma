@@ -1,17 +1,5 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  ArrowRight,
-  BedDouble,
-  Car,
-  ChevronDown,
-  Compass,
-  Luggage,
-  Plane,
-  ShieldCheck,
-  Users,
-} from 'lucide-react'
-import MainLayout from '../layouts/MainLayout'
+import { Plus } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import DestinationMap from '../components/DestinationMap'
 import Button from '../components/Button'
@@ -19,45 +7,38 @@ import { ALL_DESTINATIONS } from '../data/destinations'
 
 const TRAVEL_GUIDANCE = [
   {
-    icon: Plane,
-    title: 'Reaching Jimma City',
+    title: 'Getting to Jimma',
     body: 'Located roughly 350 kilometers southwest of Addis Ababa, Jimma City is reached by intercity road routes across Oromia or via domestic flights to Jimma Airport (Aba Segud). Confirm current flight or bus schedules directly with carriers before departure.',
   },
   {
-    icon: Compass,
-    title: 'Exploring Surrounding Woredas',
+    title: 'Visiting the woredas',
     body: 'Towns such as Yebu (Manna), Agaro (Gomma), Seka (Seka Chekorsa), and Sokoru sit along regional corridors radiating out from Jimma City. Rural caves, waterfalls, and mountain trails often require local transport and community guidance.',
   },
   {
-    icon: Car,
-    title: 'Local Transportation',
+    title: 'Getting around',
     body: 'Inside Jimma City, bajaj three-wheelers, city taxis, and walking along modernized corridor sidewalks make moving between landmarks straightforward. Private hire vehicles are helpful for Jiren Hill or multi-woreda day trips.',
   },
   {
-    icon: BedDouble,
-    title: 'Accommodation Guidance',
+    title: 'Where to stay',
     body: 'Jimma City serves as the primary base for lodging, offering city hotels and locally operated guesthouses. Travelers heading to rural woredas typically stay in Jimma or Agaro and arrange day excursions.',
   },
   {
-    icon: Users,
-    title: 'Working With Local Guides',
+    title: 'Hiring a guide',
     body: 'For forest reserves such as Belete-Gera, Dedo highlands, or rural waterfalls in Gomma and Gera, engaging local community guides improves safety, trail navigation, and respectful cultural exchange.',
   },
   {
-    icon: Luggage,
-    title: 'Travel Preparation',
+    title: 'What to pack',
     body: 'Carry breathable daytime clothing, a warm layer for cool highland evenings, sturdy walking shoes, sun protection, and a light rain jacket—especially outside the drier October–April season.',
   },
   {
-    icon: ShieldCheck,
-    title: 'Safety & Accessibility',
+    title: 'Staying safe and polite',
     body: 'Verify current road conditions before traveling to remote mountain or waterfall kebeles after heavy rain. Ask politely before photographing people in markets, ceremonies, or private compounds.',
   },
 ]
 
 const EXAMPLE_JOURNEYS = [
   {
-    title: '1. Jimma City Historical & Modern Tour',
+    title: 'Old and new Jimma City',
     area: 'Jimma City',
     summary:
       'Combine morning views at Abba Jifar Palace on Jiren Hill and Jimma Museum with afternoon walks through the Awetu Riverside Park, Coffee Pot Monument, Jimma Creative Hub, and Galma Shanan Gibe Cultural Centre.',
@@ -68,7 +49,7 @@ const EXAMPLE_JOURNEYS = [
     ],
   },
   {
-    title: '2. Jimma Coffee Experience',
+    title: 'Coffee, from farm to monument',
     area: 'Jimma City, Manna & Gomma',
     summary:
       'Trace coffee from shade-grown hillside plots in Manna and Choche to roasting embers and traditional jebena ceremonies, pairing rural farm learning with coffee landmarks in Jimma City.',
@@ -79,7 +60,7 @@ const EXAMPLE_JOURNEYS = [
     ],
   },
   {
-    title: '3. Seka Chekorsa Nature Tour',
+    title: 'Seka waterfalls and forest edge',
     area: 'Seka Chekorsa Woreda',
     summary:
       'Head southwest from Jimma City toward Seka Waterfalls and neighboring Belete-Gera forest edges for fresh highland air, valley views, and community-guided nature walks.',
@@ -89,7 +70,7 @@ const EXAMPLE_JOURNEYS = [
     ],
   },
   {
-    title: '4. Gera Waterfall & Forest Tour',
+    title: 'The Gera rainforest',
     area: 'Gera Woreda',
     summary:
       'Explore the Afromontane Belete-Gera rainforest reserve and inquire locally in Chira about visiting Wara Cave, Fincadeda Waterfalls, Amushe Waterfall, and Wallaa mineral waters.',
@@ -99,7 +80,7 @@ const EXAMPLE_JOURNEYS = [
     ],
   },
   {
-    title: '5. Gomma Coffee & Nature Tour',
+    title: 'Gomma’s coffee and waterfalls',
     area: 'Gomma & Agaro',
     summary:
       'Travel northwest via Yebu to Agaro and Gomma’s lush coffee groves, connecting Choche’s wild coffee heritage with Kolombo, Doggajja, and Seemoo waterfalls and the Three Gepha Mountains.',
@@ -109,7 +90,7 @@ const EXAMPLE_JOURNEYS = [
     ],
   },
   {
-    title: '6. Dedo Nature Exploration',
+    title: 'The Dedo highlands',
     area: 'Dedo Woreda',
     summary:
       'Best planned during the October–April dry season to explore Dedo’s highland peaks around Qooraa Mountain (3,058 m), Dungee Lake, local waterfalls, and natural caves with local guidance.',
@@ -143,158 +124,72 @@ const TRAVEL_FAQS = [
 ]
 
 function TravelGuide() {
-  const [openFaq, setOpenFaq] = useState(0)
-
   return (
-    <MainLayout>
+    <>
       <PageHero
-        eyebrow="Visitor Planning"
-        title="Plan Your Journey Across Jimma Zone"
-        description="Practical guidance for reaching Jimma City, navigating surrounding woredas, preparing for highland weather, and pairing cultural and natural destinations."
-        image="/images/jimma-avenue.jpg"
-        imageAlt="Green street and highland light in Jimma, Ethiopia"
-        breadcrumbs={[{ label: 'Travel Guide' }]}
-        actions={
-          <Button variant="gold" to="/destinations">
-            Browse All Destinations
-          </Button>
-        }
+        title="Travel guide"
+        description="How to reach Jimma, get around, and combine the city with a day or two in the hills."
+        image="/images/jimma-highlands-farming.jpg"
+        imageAlt="Farmers working a green field in the Jimma countryside"
+        breadcrumbs={[{ label: 'Travel guide' }]}
+        actions={<Button href="#trips">See suggested trips</Button>}
       />
 
-      {/* Core Guidance Pillars */}
-      <section className="section-space-sm bg-cream">
-        <div className="container-editorial space-y-8">
-          <div className="max-w-2xl">
-            <p className="text-eyebrow text-coffee mb-2">Essential Guidance</p>
-            <h2 className="heading-section">Preparing for Your Visit</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {TRAVEL_GUIDANCE.map((item) => {
-              const Icon = item.icon
-              return (
-                <article
-                  key={item.title}
-                  className="bg-white border border-border rounded-md p-6 space-y-3"
-                >
-                  <div className="w-10 h-10 rounded-sm bg-cream border border-border flex items-center justify-center text-forest">
-                    <Icon className="w-5 h-5 text-coffee" aria-hidden="true" />
-                  </div>
-                  <h3 className="font-serif text-xl font-semibold text-ink">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-muted leading-relaxed">
-                    {item.body}
-                  </p>
-                </article>
-              )
-            })}
-          </div>
-        </div>
+      <section className="wrap section grid gap-x-16 gap-y-10 lg:grid-cols-12">
+        <h2 className="t-section lg:col-span-4">The practical part</h2>
+        <dl className="lg:col-span-8">
+          {TRAVEL_GUIDANCE.map((item) => (
+            <div key={item.title} className="grid gap-x-10 gap-y-2 border-b border-line py-7 first:border-t md:grid-cols-[2fr_3fr]">
+              <dt className="t-item font-display">{item.title}</dt>
+              <dd className="leading-relaxed text-muted">{item.body}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
-      {/* Six Example Tourism Journeys */}
-      <section className="section-space-sm bg-white border-y border-border">
-        <div className="container-editorial space-y-8">
-          <div className="max-w-3xl">
-            <p className="text-eyebrow text-coffee mb-2">Suggested Combinations</p>
-            <h2 className="heading-section mb-3">Example Tourism Journeys</h2>
-            <p className="body-base text-muted">
-              Combine destinations across Jimma City and surrounding woredas
-              based on your interests. Always confirm rural travel times and
-              local conditions ahead of departure.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {EXAMPLE_JOURNEYS.map((journey) => (
-              <article
-                key={journey.title}
-                className="p-6 rounded-md bg-cream border border-border flex flex-col justify-between space-y-4"
-              >
-                <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-coffee">
-                    {journey.area}
-                  </span>
-                  <h3 className="font-serif text-xl font-semibold text-ink mt-1 mb-2">
-                    {journey.title}
-                  </h3>
-                  <p className="text-sm text-muted leading-relaxed">
-                    {journey.summary}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-2 pt-3 border-t border-border/80">
-                  {journey.links.map((lnk) => (
-                    <Link
-                      key={lnk.to}
-                      to={lnk.to}
-                      className="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-sm bg-white border border-border text-forest hover:border-gold transition-colors"
-                    >
-                      <span>{lnk.label}</span>
-                      <ArrowRight className="w-3 h-3" />
-                    </Link>
+      <section id="trips" className="bg-mist">
+        <div className="wrap section">
+          <h2 className="t-section">Six trips to consider</h2>
+          <p className="t-lead mt-5 max-w-[56ch] text-muted">
+            Rural roads change with the weather, so check travel times locally before you set out.
+          </p>
+          <div className="mt-14 grid gap-x-16 gap-y-14 md:grid-cols-2">
+            {EXAMPLE_JOURNEYS.map((trip) => (
+              <article key={trip.title}>
+                <h3 className="text-[clamp(1.625rem,2.6vw,2.375rem)] leading-tight">{trip.title}</h3>
+                <p className="mt-1.5 text-muted">{trip.area}</p>
+                <p className="t-body mt-4 max-w-[60ch]">{trip.summary}</p>
+                <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                  {trip.links.map((link) => (
+                    <li key={link.to}><Link to={link.to} viewTransition className="link">{link.label}</Link></li>
                   ))}
-                </div>
+                </ul>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Map & Directions */}
-      <section className="section-space-sm bg-cream">
-        <div className="container-editorial space-y-6">
-          <div className="max-w-2xl">
-            <p className="text-eyebrow text-coffee mb-2">Maps &amp; Geography</p>
-            <h2 className="heading-section">
-              Regional Orientation Across Jimma Zone
-            </h2>
-          </div>
-          <DestinationMap destinations={ALL_DESTINATIONS} zoom={9} />
-        </div>
+      <section className="wrap section">
+        <h2 className="t-section mb-8">Get your bearings</h2>
+        <DestinationMap destinations={ALL_DESTINATIONS} zoom={9} />
       </section>
 
-      {/* Interactive FAQ Accordion */}
-      <section className="section-space-sm bg-white border-t border-border">
-        <div className="container-editorial max-w-4xl space-y-6">
-          <div className="text-center">
-            <p className="text-eyebrow text-coffee mb-2">Visitor FAQ</p>
-            <h2 className="heading-section">Frequently Asked Questions</h2>
-          </div>
-
-          <div className="divide-y divide-border border border-border rounded-md bg-cream/50">
-            {TRAVEL_FAQS.map((faq, index) => {
-              const isOpen = openFaq === index
-              return (
-                <div key={faq.question}>
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenFaq(isOpen ? null : index)}
-                    className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-cream transition-colors"
-                  >
-                    <span className="font-serif text-lg font-semibold text-ink">
-                      {faq.question}
-                    </span>
-                    <ChevronDown
-                      className={`w-5 h-5 text-coffee shrink-0 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="px-6 pb-5 text-sm text-muted leading-relaxed">
-                      {faq.answer}
-                    </div>
-                  )}
-                </div>
-              )
-            })}
-          </div>
+      <section className="wrap grid gap-x-16 gap-y-10 pb-[clamp(5rem,10vw,9.5rem)] lg:grid-cols-12">
+        <h2 className="t-section lg:col-span-4">Questions people ask</h2>
+        <div className="border-t border-line lg:col-span-8">
+          {TRAVEL_FAQS.map((faq, index) => (
+            <details key={faq.question} name="faq" open={index === 0} className="border-b border-line">
+              <summary className="flex items-center justify-between gap-6 py-6 transition-colors hover:text-cherry">
+                <h3 className="t-item">{faq.question}</h3>
+                <Plus className="turn size-6 shrink-0" aria-hidden="true" />
+              </summary>
+              <p className="t-body max-w-[68ch] pb-8 text-muted">{faq.answer}</p>
+            </details>
+          ))}
         </div>
       </section>
-    </MainLayout>
+    </>
   )
 }
 
