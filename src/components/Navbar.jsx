@@ -7,7 +7,7 @@ import { NAV_ITEMS } from '../data/navigation'
 const inDestinations = (path) =>
   path.startsWith('/destinations') || path === '/jimma-city' || path === '/jimma-zone'
 
-/** Site header. Sits on the sky of the home hero, turns white once scrolled. */
+/** Site header. White text over the home film, solid white once scrolled. */
 function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [openAt, setOpenAt] = useState(null) // path the mobile menu was opened on
@@ -47,13 +47,13 @@ function Navbar() {
   const solid = scrolled || menuOpen || !isHome
   const linkClass = (active) =>
     `inline-flex min-h-11 items-center gap-1 px-3 font-medium decoration-2 underline-offset-8 hover:underline ${
-      active ? 'underline decoration-cherry' : ''
+      active ? `underline ${solid ? 'decoration-cherry' : 'decoration-white'}` : ''
     }`
 
   return (
     <header
-      className={`${isHome ? 'fixed' : 'sticky'} inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        solid ? 'bg-white' : 'bg-transparent'
+      className={`${isHome ? 'fixed' : 'sticky'} inset-x-0 top-0 z-50 transition-[background-color] duration-300 ${
+        solid ? 'bg-white text-ink' : 'on-dark bg-transparent text-white'
       } ${scrolled && !menuOpen ? 'shadow-[0_1px_0_var(--color-line)]' : ''}`}
     >
       <div className="wrap flex h-[4.5rem] items-center justify-between md:h-20">
@@ -73,7 +73,7 @@ function Navbar() {
                   <ChevronDown className={`size-4 transition-transform duration-200 ${submenu ? 'rotate-180' : ''}`} aria-hidden="true" />
                 </button>
                 {submenu && (
-                  <ul className="absolute left-0 top-full w-60 rounded-[4px] bg-white py-2 shadow-[0_18px_50px_-12px_rgb(20_38_27/0.35)]">
+                  <ul className="absolute left-0 top-full w-60 rounded-[4px] bg-white py-2 text-ink shadow-[0_18px_50px_-12px_rgb(20_38_27/0.35)]">
                     {item.children.map((sub) => (
                       <li key={sub.to}>
                         <NavLink
