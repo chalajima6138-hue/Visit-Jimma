@@ -114,7 +114,7 @@ function JimmaCity() {
 
       <section id="city-map" className="wrap pb-[clamp(5rem,10vw,9.5rem)]">
         <h2 className="t-section mb-8">Find your way around</h2>
-        <DestinationMap destinations={CITY} center={CITY_CENTER} zoom={13} />
+        <DestinationMap destinations={CITY} center={CITY_CENTER} zoom={14} />
       </section>
     </>
   )
