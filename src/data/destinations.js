@@ -34,7 +34,7 @@ export const ALL_DESTINATIONS = [
     coordinates: [7.70104, 36.87282],
     coordinatePrecision: 'exact',
     image: '/images/abba-jifar-palace.jpg',
-    images: ['/images/abba-jifar-palace.jpg', '/images/abba-jifar-architecture.jpg'],
+    images: ['/images/abba-jifar-palace.jpg', '/images/abba-jifar-architecture.jpg', '/images/abba-jifar-doorway.jpg'],
     alt: 'Historic Abba Jifar Palace complex overlooking Jiren Hill in Jimma, Ethiopia',
     shortDescription:
       'The 19th-century royal residence of King Abba Jifar II, perched on Jiren Hill with distinctive timber architecture and sweeping highland views.',

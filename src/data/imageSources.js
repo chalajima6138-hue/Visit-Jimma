@@ -131,12 +131,66 @@ export const IMAGE_SOURCES = {
   },
   '/images/coffee-beans-harvest.jpg': {
     filename: 'coffee-beans-harvest.jpg',
-    destinationName: 'Ethiopian Coffee Harvest',
+    destinationName: 'Coffee beans, Addis Ababa',
     sourceUrl:
       'https://commons.wikimedia.org/wiki/File:Coffee_beans_in_Ethiopia.jpg',
     attribution: 'Ninaras (Wikimedia Commons)',
     license: 'CC BY-SA 4.0',
     accessedDate: '2026-12-15',
+  },
+  '/images/abba-jifar-doorway.jpg': {
+    filename: 'abba-jifar-doorway.jpg',
+    destinationName: 'Doorway, Abba Jifar Palace',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Aba_Jifar_Palace,_Jimma,_Ethiopia_(17362840816).jpg',
+    attribution: 'Rod Waddington (Wikimedia Commons)',
+    license: 'CC BY-SA 2.0',
+    accessedDate: '2026-12-30',
+  },
+  '/images/jimma-night-street.jpg': {
+    filename: 'jimma-night-street.jpg',
+    destinationName: 'Jimma street at dusk',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Night_in_Jimma,_Ethiopia_(11394996003).jpg',
+    attribution: 'Rod Waddington (Wikimedia Commons)',
+    license: 'CC BY-SA 2.0',
+    accessedDate: '2026-12-30',
+  },
+  '/images/jimma-minaret.jpg': {
+    filename: 'jimma-minaret.jpg',
+    destinationName: 'Mosque minaret, Jimma',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Jimmamosque.jpg',
+    attribution: 'Stijn Debrouwere (Wikimedia Commons)',
+    license: 'CC BY 2.0',
+    accessedDate: '2026-12-30',
+  },
+  '/images/jimma-ploughing.jpg': {
+    filename: 'jimma-ploughing.jpg',
+    destinationName: 'Ploughing with oxen, Jimma area',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:A_Village_That_Ploughs_Together_..._Ethiopia_(11400843986).jpg',
+    attribution: 'Rod Waddington (Wikimedia Commons)',
+    license: 'CC BY-SA 2.0',
+    accessedDate: '2026-12-30',
+  },
+  '/images/roasted-barley.jpg': {
+    filename: 'roasted-barley.jpg',
+    destinationName: 'Roasted barley, served with coffee',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Coffee_ceremony_of_Ethiopia_and_Eritrea_2.jpg',
+    attribution: 'ProtoplasmaKid (Wikimedia Commons)',
+    license: 'CC BY-SA 4.0',
+    accessedDate: '2026-12-30',
+  },
+  '/images/coffee-ceremony-flowers.jpg': {
+    filename: 'coffee-ceremony-flowers.jpg',
+    destinationName: 'Ethiopian coffee ceremony',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Coffee_ceremony_in_Ethiopia_01.jpg',
+    attribution: 'Fayçal Rezkallah (Wikimedia Commons)',
+    license: 'CC BY-SA 4.0',
+    accessedDate: '2026-12-30',
   },
   '/images/jimma-hero-landscape.jpg': {
     filename: 'jimma-hero-landscape.jpg',

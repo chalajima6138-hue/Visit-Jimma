@@ -18,9 +18,9 @@ function Experiences() {
       <PageHero
         title="Things to do"
         description="Walk a coffee farm, sit through three rounds of a coffee ceremony, or spend a day looking for waterfalls."
-        image="/images/coffee-roasting-pan.jpg"
-        imageAlt="Two women roasting coffee beans in a pan"
-        focus="50% 55%"
+        image="/images/coffee-ceremony-flowers.jpg"
+        imageAlt="Coffee cups, a jebena and a charcoal burner set out on fresh grass and petals"
+        focus="50% 30%"
         breadcrumbs={[{ label: 'Experiences' }]}
         actions={<Button to="/travel-guide">Suggested trips</Button>}
       />

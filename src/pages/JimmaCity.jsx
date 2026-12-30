@@ -10,7 +10,7 @@ const pick = (...slugs) => slugs.map((slug) => CITY.find((d) => d.slug === slug)
 
 const HISTORIC = pick('abba-jifar-palace', 'jimma-museum', 'jimma-central-market').map((d) =>
   d.slug === 'abba-jifar-palace'
-    ? { ...d, image: '/images/abba-jifar-architecture.jpg', alt: 'Timber upper gallery of Abba Jifar Palace' }
+    ? { ...d, image: '/images/abba-jifar-doorway.jpg', alt: 'Green hills seen through a dark timber doorway at Abba Jifar Palace' }
     : d,
 )
 const MODERN = pick(
