@@ -10,6 +10,7 @@
   --color-leaf: #1d4d31;     /* coffee leaf */
   --color-cherry: #a3122a;   /* ripe coffee cherry */
   --color-cherry-deep: #7e0c1f;
+  --color-cherry-bright: #ff4048; /* cherry for text on dark film */
   --color-blush: #f9dcdd;    /* text on cherry */
   --color-mist: #eef2ed;     /* quiet surface */
   --color-line: #d5ded6;
@@ -101,65 +102,54 @@
 }
 
 /* ------------------------------------------------------------------ Hero
-   Three aligned layers: photo, word, and a cut-out of the near hills.
-   Both images share one box so the ridge always registers with the photo. */
+   Full-screen film with the name and actions at the lower left. */
 .hero {
-  --w: max(100vw, 170svh);
-  --h: calc(var(--w) * 0.5625);
-  --t: calc(100svh - var(--h) * 0.83);
-  --x: 0.5;
-  /* where the word's baseline sits in the photo: just behind the near ridge */
-  --k: 0.285;
   position: relative;
   height: 100svh;
-  min-height: 36rem;
+  min-height: 21rem;
   overflow: clip;
-  /* continues the photo's own top row of sky */
-  background: linear-gradient(to right, #fcfaee, #faf6eb 12%, #f4eee0 25%, #e5e1d5 37%, #d7d9cc 50%, #d2d3cd 62%, #c8cecc 75%, #c0cccc 90%);
+  background: var(--color-ink);
 }
-.hero-layer {
+.hero-film {
   position: absolute;
-  top: var(--t);
-  /* --x picks which part of the photo stays in view when it is cropped */
-  left: calc((100vw - var(--w)) * var(--x));
-  width: var(--w);
-  max-width: none;
-}
-.hero-photo {
-  height: var(--h);
-  mask-image: linear-gradient(to bottom, transparent, #000 9%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .hero-word {
-  position: absolute;
-  inset-inline: 0;
-  top: calc(var(--t) + var(--h) * var(--k) + 0.158em);
-  margin-top: -1em;
-  font-family: var(--font-display);
-  font-size: min(35.5vw, 54svh);
-  line-height: 1;
+  font-size: clamp(5.5rem, min(15vw, 30svh), 14rem);
+  line-height: 0.86;
   letter-spacing: -0.035em;
-  text-align: center;
-  color: var(--color-cherry);
-  white-space: nowrap;
 }
-.hero-word > span { display: inline-block; animation: rise 1.5s var(--ease-out-expo) both; }
+/* Soft dark patch that follows the red word, so it holds up over bright cloud. */
+.hero-word {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+}
+.hero-word::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -0.16em -0.22em -0.04em;
+  background: rgb(8 16 11 / 0.76);
+  filter: blur(0.17em);
+}
+/* The film cuts from night to bright sky, so text needs its own steady shade. */
 .hero-shade {
   position: absolute;
-  inset: 55% 0 0;
-  background: linear-gradient(to top, rgb(12 26 17 / 0.88), rgb(12 26 17 / 0.5) 45%, transparent);
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(12 26 17 / 0.72), rgb(12 26 17 / 0.5) 5rem, transparent 11rem),
+    linear-gradient(to top, rgb(12 26 17 / 0.86), rgb(12 26 17 / 0.62) 44%, transparent 82%);
 }
-
-@keyframes rise { from { transform: translateY(38%); } }
-@keyframes set { to { translate: 0 34%; } }
-
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-word { animation: set linear both; animation-timeline: scroll(root); animation-range: 0 90svh; }
-  }
-}
-
-@media (max-aspect-ratio: 1) {
-  .hero { --x: 0.42; --k: 0.262; }
+/* Phones held sideways: keep both actions on screen. */
+@media (max-height: 36rem) and (orientation: landscape) {
+  .hero-actions { flex-direction: row; margin-top: 1.25rem; }
+  .hero-actions > * { flex: 1; }
+  .hero .t-lead { max-width: none; margin-top: 0.75rem; }
+  .hero-shade { background: rgb(12 26 17 / 0.6); }
 }
 
 /* ------------------------------------------------- Coffee, tree to cup */
