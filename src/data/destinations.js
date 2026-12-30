@@ -389,7 +389,7 @@ export const ALL_DESTINATIONS = [
     cityOrWoreda: 'Jimma City',
     location: 'Outskirts of Jimma City',
     coordinates: [7.68, 36.83],
-    coordinatePrecision: 'exact',
+    coordinatePrecision: 'area',
     image: '/images/lake-boye.jpg',
     images: ['/images/lake-boye.jpg'],
     alt: 'Serene calm waters and lush green reeds of Lake Boye wetland near Jimma at morning light',

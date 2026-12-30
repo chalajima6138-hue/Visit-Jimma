@@ -139,7 +139,7 @@ function Details({ place }) {
         <h2 className="t-section mb-8">Where it is</h2>
         {place.coordinates ? (
           <>
-            <DestinationMap destinations={[place]} center={place.coordinates} zoom={place.coordinatePrecision === 'exact' ? 14 : 11} showList={false} className="h-[22rem] md:h-[28rem]" />
+            <DestinationMap destinations={[place]} center={place.coordinates} zoom={place.coordinatePrecision === 'exact' ? 17 : 13} showList={false} className="h-[22rem] md:h-[28rem]" />
             <p className="mt-4 text-muted">
               {place.coordinatePrecision === 'exact'
                 ? 'The pin marks the site itself. '
