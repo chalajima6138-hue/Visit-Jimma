@@ -1,128 +1,92 @@
-import { useEffect } from 'react'
-import { ChevronLeft, ChevronRight, ExternalLink, X } from 'lucide-react'
+import { useEffect, useRef } from 'react'
+import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { getImageSource } from '../data/imageSources'
 
-/**
- * Reusable full-screen lightbox supporting keyboard navigation and source attribution.
- */
+const ICON_BUTTON =
+  'inline-flex size-12 items-center justify-center rounded-full border border-white/50 text-white transition-colors hover:bg-white hover:text-ink'
+
+/** Full-screen photo viewer. Arrow keys move, Escape or a click outside closes. */
 function ImageLightbox({ items, activeIndex, onClose, onPrev, onNext }) {
+  const dialogRef = useRef(null)
+  const item = activeIndex === null ? null : items[activeIndex]
+  const open = Boolean(item)
+
   useEffect(() => {
-    if (activeIndex === null) {
-      document.body.style.overflow = ''
-      return undefined
-    }
-
+    const dialog = dialogRef.current
+    if (!open || !dialog) return undefined
+    const opener = document.activeElement
+    dialog.showModal()
     document.body.style.overflow = 'hidden'
-
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') onClose()
-      if (event.key === 'ArrowLeft') onPrev()
-      if (event.key === 'ArrowRight') onNext()
-    }
-
-    window.addEventListener('keydown', handleKeyDown)
     return () => {
+      dialog.close()
       document.body.style.overflow = ''
-      window.removeEventListener('keydown', handleKeyDown)
+      opener?.focus({ preventScroll: true })
     }
-  }, [activeIndex, onClose, onPrev, onNext])
+  }, [open])
 
-  if (activeIndex === null || !items[activeIndex]) return null
-
-  const activeItem = items[activeIndex]
-  const attribution = getImageSource(activeItem.src)
+  if (!item) return null
+  const credit = getImageSource(item.src)
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={activeItem.title || activeItem.alt}
-      onClick={onClose}
-      className="fixed inset-0 z-50 bg-ink/92 backdrop-blur-xs flex items-center justify-center p-4 sm:p-8"
+    <dialog
+      ref={dialogRef}
+      aria-label={item.title}
+      onCancel={(event) => {
+        event.preventDefault()
+        onClose()
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'ArrowLeft') onPrev()
+        if (event.key === 'ArrowRight') onNext()
+      }}
+      onClick={(event) => event.target === event.currentTarget && onClose()}
+      className="on-dark m-0 h-dvh max-h-none w-screen max-w-none bg-ink text-white backdrop:bg-ink"
     >
-      <div
-        onClick={(event) => event.stopPropagation()}
-        className="relative max-w-5xl w-full flex flex-col items-center"
-      >
-        {/* Top Bar */}
-        <div className="w-full flex items-center justify-between text-cream mb-3 px-1">
-          <div className="text-xs uppercase tracking-[0.18em] text-gold font-semibold">
-            {activeIndex + 1} / {items.length}
-            {activeItem.location ? ` · ${activeItem.location}` : ''}
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close image preview"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors cursor-pointer"
-          >
-            <span>Close</span>
-            <X className="w-4 h-4" />
+      <div className="flex h-full flex-col p-4 md:p-8">
+        <div className="flex justify-end">
+          <button type="button" onClick={onClose} aria-label="Close photo" className={ICON_BUTTON}>
+            <X className="size-5" aria-hidden="true" />
           </button>
         </div>
-
-        {/* Image Display */}
-        <div className="relative w-full bg-ink rounded-md overflow-hidden border border-white/15 flex items-center justify-center">
-          <img
-            src={activeItem.src}
-            alt={activeItem.alt}
-            className="max-h-[70vh] w-auto max-w-full object-contain"
-          />
-
-          {items.length > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={onPrev}
-                aria-label="Previous photograph"
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-forest/85 hover:bg-forest text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-
-              <button
-                type="button"
-                onClick={onNext}
-                aria-label="Next photograph"
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-forest/85 hover:bg-forest text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
-            </>
-          )}
+        <div className="flex min-h-0 flex-1 items-center justify-center py-4">
+          <img key={item.src} src={item.src} alt={item.alt} className="max-h-full max-w-full object-contain" />
         </div>
-
-        {/* Caption & Attribution */}
-        <div className="w-full mt-4 text-center text-cream space-y-1">
-          {activeItem.title && (
-            <h3 className="font-serif text-xl font-semibold text-white">
-              {activeItem.title}
-            </h3>
-          )}
-          <p className="text-sm text-cream/80">{activeItem.alt}</p>
-          {attribution && (
-            <p className="text-xs text-gold/90 pt-1">
-              Credit: {attribution.attribution} · {attribution.license}
-              {attribution.sourceUrl.startsWith('http') && (
+        <div className="flex items-end justify-between gap-6">
+          <div>
+            <p className="t-item font-display">{item.title}</p>
+            <p className="mt-1 text-[0.9375rem] text-white/80">
+              {item.location}
+              {credit && (
                 <>
-                  {' '}
-                  ·{' '}
-                  <a
-                    href={attribution.sourceUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 underline hover:text-white"
-                  >
-                    <span>Source</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
+                  {'. Photo: '}
+                  {credit.sourceUrl.startsWith('http') ? (
+                    <a href={credit.sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-white">
+                      {credit.attribution}
+                    </a>
+                  ) : (
+                    credit.attribution
+                  )}
+                  , {credit.license}
                 </>
               )}
             </p>
+          </div>
+          {items.length > 1 && (
+            <div className="flex shrink-0 items-center gap-2">
+              <span className="mr-2 hidden tabular-nums text-white/80 sm:inline">
+                {activeIndex + 1} of {items.length}
+              </span>
+              <button type="button" onClick={onPrev} aria-label="Previous photo" className={ICON_BUTTON}>
+                <ChevronLeft className="size-5" aria-hidden="true" />
+              </button>
+              <button type="button" onClick={onNext} aria-label="Next photo" className={ICON_BUTTON}>
+                <ChevronRight className="size-5" aria-hidden="true" />
+              </button>
+            </div>
           )}
         </div>
       </div>
-    </div>
+    </dialog>
   )
 }
 

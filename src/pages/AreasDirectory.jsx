@@ -1,106 +1,67 @@
 import { useMemo, useState } from 'react'
-import { Search } from 'lucide-react'
-import MainLayout from '../layouts/MainLayout'
+import { Plus } from 'lucide-react'
 import PageHero from '../components/PageHero'
-import AreaCard from '../components/AreaCard'
+import AreaDetail from '../components/AreaDetail'
+import Chips from '../components/Chips'
 import Button from '../components/Button'
 import { JIMMA_AREAS } from '../data/jimmaAreas'
 
+const TYPES = ['All', 'City and towns', 'Woredas']
+
 function AreasDirectory() {
-  const [typeFilter, setTypeFilter] = useState('All')
+  const [type, setType] = useState('All')
   const [query, setQuery] = useState('')
 
-  const filteredAreas = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    return JIMMA_AREAS.filter((area) => {
-      if (
-        typeFilter === 'Cities & Towns' &&
-        area.type === 'Woreda'
-      ) {
-        return false
-      }
-      if (typeFilter === 'Woredas' && area.type !== 'Woreda') {
-        return false
-      }
-      if (q) {
-        const text = `${area.name} ${area.seatOrCenter} ${area.intro} ${area.knownAttractions.join(' ')}`.toLowerCase()
-        if (!text.includes(q)) return false
-      }
-      return true
-    })
-  }, [typeFilter, query])
+  const areas = useMemo(() => {
+    const text = query.trim().toLowerCase()
+    return JIMMA_AREAS.filter(
+      (area) =>
+        (type === 'All' || (type === 'Woredas') === (area.type === 'Woreda')) &&
+        `${area.name} ${area.seatOrCenter} ${area.intro} ${area.knownAttractions.join(' ')}`.toLowerCase().includes(text),
+    )
+  }, [type, query])
 
   return (
-    <MainLayout>
+    <>
       <PageHero
-        eyebrow="Administrative Directory"
-        title="Woredas & Towns of Jimma Zone"
-        description="Explore Jimma City Administration, Agaro Town Administration, and the rural woredas shaping the current Jimma Zone landscape."
-        image="/images/jimma-highlands-farming.jpg"
-        imageAlt="Highland countryside across Jimma Zone, Ethiopia"
-        breadcrumbs={[
-          { label: 'Destinations', to: '/destinations' },
-          { label: 'Woredas & Towns' },
-        ]}
-        actions={
-          <Button variant="gold" to="/jimma-zone">
-            Explore Regional Map
-          </Button>
-        }
+        title="Woredas and towns"
+        description="A woreda is a district. The Jimma Zone has more than twenty, each with its own market town, and this is what we know about them so far."
+        breadcrumbs={[{ label: 'Destinations', to: '/destinations' }, { label: 'Woredas and towns' }]}
       />
-
-      <section className="section-space-sm bg-cream">
-        <div className="container-editorial space-y-8">
-          {/* Controls */}
-          <div className="bg-white border border-border rounded-md p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex flex-wrap gap-2">
-              {['All', 'Cities & Towns', 'Woredas'].map((tab) => (
-                <button
-                  key={tab}
-                  type="button"
-                  onClick={() => setTypeFilter(tab)}
-                  className={`px-3.5 py-2 rounded-sm text-xs font-medium border transition-colors cursor-pointer ${
-                    typeFilter === tab
-                      ? 'bg-forest text-white border-forest'
-                      : 'bg-cream/60 text-ink border-border hover:border-gold'
-                  }`}
-                >
-                  {tab}
-                </button>
-              ))}
-            </div>
-
-            <div className="relative w-full md:w-80">
-              <Search
-                className="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search woreda, town, or attraction..."
-                aria-label="Search woredas and towns"
-                className="w-full pl-9 pr-4 py-2 text-sm rounded-sm border border-border bg-cream/60 focus:bg-white"
-              />
-            </div>
-          </div>
-
-          <p className="text-xs text-muted">
-            Showing <strong className="text-ink">{filteredAreas.length}</strong>{' '}
-            of {JIMMA_AREAS.length} administrative areas. Districts marked as
-            needing local confirmation avoid fabricated attractions until verified
-            field data is documented.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredAreas.map((area) => (
-              <AreaCard key={area.id} area={area} />
-            ))}
+      <section className="wrap section-tight">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <Chips label="Type of area" options={TYPES} value={type} onChange={setType} />
+          <div className="w-full md:w-96">
+            <label htmlFor="area-search" className="label">Search</label>
+            <input id="area-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Town, woreda or attraction" className="field" />
           </div>
         </div>
+        <p role="status" className="mt-8 text-muted">{areas.length} of {JIMMA_AREAS.length} areas</p>
+
+        {areas.length > 0 ? (
+          <div className="mt-4 border-t border-line">
+            {areas.map((area) => (
+              <details key={area.id} name="area" className="border-b border-line">
+                <summary className="grid grid-cols-[1fr_auto] items-center gap-x-6 py-5 transition-colors hover:text-cherry md:grid-cols-[5fr_3fr_auto]">
+                  <h2 className="text-[clamp(1.5rem,2.6vw,2.25rem)] leading-tight">{area.name}</h2>
+                  <span className="row-start-2 text-muted md:row-start-auto">
+                    {area.type === 'Woreda' ? `Woreda, centre at ${area.seatOrCenter}` : area.type}
+                  </span>
+                  <Plus className="turn size-6 max-md:row-span-2 max-md:row-start-1 max-md:col-start-2" aria-hidden="true" />
+                </summary>
+                <div className="max-w-5xl pb-10 pt-3"><AreaDetail area={area} /></div>
+              </details>
+            ))}
+          </div>
+        ) : (
+          <div className="py-14">
+            <h2 className="t-section">No areas match “{query}”</h2>
+            <p className="t-body mt-4 text-muted">Check the spelling, or try the name of a nearby town.</p>
+            <Button className="mt-8" onClick={() => { setQuery(''); setType('All') }}>Show all areas</Button>
+          </div>
+        )}
       </section>
-    </MainLayout>
+    </>
   )
 }
 

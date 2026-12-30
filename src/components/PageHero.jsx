@@ -1,82 +1,75 @@
 import { Link } from 'react-router-dom'
-import { ChevronRight } from 'lucide-react'
+import Basketry from './Basketry'
+import { SMALL_IMAGES } from '../data/imageSources'
+import { usePageTitle } from '../hooks/usePageTitle'
+
+function Breadcrumbs({ items }) {
+  return (
+    <nav aria-label="Breadcrumb" className="mb-6">
+      <ol className="flex flex-wrap gap-x-2 text-[0.9375rem] text-muted">
+        <li><Link to="/" viewTransition className="hover:text-cherry hover:underline">Home</Link></li>
+        {items.map((crumb) => (
+          <li key={crumb.label} className="flex gap-2">
+            <span aria-hidden="true">/</span>
+            {crumb.to ? (
+              <Link to={crumb.to} viewTransition className="hover:text-cherry hover:underline">{crumb.label}</Link>
+            ) : (
+              <span aria-current="page" className="text-ink">{crumb.label}</span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
 
 /**
- * Editorial sub-page hero header maintaining Phase 2 design consistency.
+ * Opening of every inner page. Large photographs run the full width; files too
+ * small for that sit beside the title at a size they can carry.
  */
-function PageHero({
-  eyebrow,
-  title,
-  description,
-  image,
-  imageAlt = '',
-  breadcrumbs = [],
-  actions,
-}) {
-  return (
-    <section className="relative bg-forest text-white overflow-hidden border-b border-gold/20">
-      {image ? (
-        <>
-          <img
-            src={image}
-            alt={imageAlt}
-            className="absolute inset-0 w-full h-full object-cover object-center opacity-40"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-forest/95 via-forest/82 to-forest/65"
-          />
-        </>
-      ) : (
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(197,164,109,0.2),_transparent_50%),linear-gradient(135deg,_#173D2B_0%,_#244E36_60%,_#122e20_100%)]"
-        />
-      )}
+function PageHero({ title, description, image, imageAlt = '', breadcrumbs = [], actions, seed, focus = 'center', shared = false }) {
+  usePageTitle(title)
 
-      <div className="relative container-editorial py-16 sm:py-20 lg:py-24">
-        {breadcrumbs.length > 0 && (
-          <nav aria-label="Breadcrumb" className="mb-5">
-            <ol className="flex flex-wrap items-center gap-1.5 text-xs text-cream/75">
-              <li>
-                <Link to="/" className="hover:text-gold transition-colors">
-                  Home
-                </Link>
-              </li>
-              {breadcrumbs.map((crumb, idx) => (
-                <li key={crumb.label} className="inline-flex items-center gap-1.5">
-                  <ChevronRight className="w-3.5 h-3.5 text-gold/70" aria-hidden="true" />
-                  {crumb.to && idx < breadcrumbs.length - 1 ? (
-                    <Link to={crumb.to} className="hover:text-gold transition-colors">
-                      {crumb.label}
-                    </Link>
-                  ) : (
-                    <span className="text-gold font-medium">{crumb.label}</span>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </nav>
-        )}
+  // Long official names drop a size so they stay within a few lines.
+  const titleSize = title.length > 30 ? 't-section' : 't-page'
+  const beside = image && SMALL_IMAGES.has(image)
+  const style = { objectPosition: focus }
+  const frame = shared ? { viewTransitionName: 'place-photo' } : undefined
 
-        <div className="max-w-3xl">
-          {eyebrow && (
-            <p className="text-eyebrow text-gold mb-3">{eyebrow}</p>
-          )}
-          <h1 className="heading-display text-3xl sm:text-5xl text-white mb-4">
-            {title}
-          </h1>
-          {description && (
-            <p className="body-lead text-cream/85 max-w-2xl">{description}</p>
-          )}
-          {actions && (
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              {actions}
-            </div>
-          )}
+  if (beside) {
+    return (
+      <header className="wrap grid items-end gap-10 pb-4 pt-10 md:grid-cols-12 md:pt-14">
+        <div className="md:col-span-7 lg:col-span-7">
+          <Breadcrumbs items={breadcrumbs} />
+          <h1 className={titleSize}>{title}</h1>
+          <p className="t-lead mt-7 max-w-[54ch] text-muted">{description}</p>
+          {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
         </div>
+        <div className="photo aspect-[4/3] w-full max-w-[34rem] md:col-span-5 md:justify-self-end" style={frame}>
+          <img src={image} alt={imageAlt} style={style} />
+        </div>
+      </header>
+    )
+  }
+
+  return (
+    <header className="pt-10 md:pt-14">
+      <div className="wrap">
+        <Breadcrumbs items={breadcrumbs} />
+        <div className="grid items-start gap-x-10 gap-y-7 lg:grid-cols-12">
+          <h1 className={`${titleSize} lg:col-span-7`}>{title}</h1>
+          <div className="lg:col-span-5 lg:pt-3">
+            <p className="t-lead max-w-[54ch] text-muted">{description}</p>
+            {actions && <div className="mt-6 flex flex-wrap gap-3">{actions}</div>}
+          </div>
+        </div>
+        {(image || seed) && (
+          <div className={`photo mt-10 md:mt-14 ${image ? 'aspect-[4/3] md:aspect-[21/9]' : 'aspect-[2/1] md:aspect-[4/1]'}`} style={frame}>
+            {image ? <img src={image} alt={imageAlt} fetchPriority="high" style={style} /> : <Basketry seed={seed} />}
+          </div>
+        )}
       </div>
-    </section>
+    </header>
   )
 }
 

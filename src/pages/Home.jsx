@@ -1,32 +1,29 @@
-import MainLayout from '../layouts/MainLayout'
-import Hero from '../components/Hero'
-import IntroSection from '../components/IntroSection'
-import FeaturedDestinations from '../components/FeaturedDestinations'
-import ExperiencesSection from '../components/ExperiencesSection'
-import CoffeeSection from '../components/CoffeeSection'
-import CultureSection from '../components/CultureSection'
-import GallerySection from '../components/GallerySection'
-import TravelSection from '../components/TravelSection'
-import MapPreview from '../components/MapPreview'
-import CallToAction from '../components/CallToAction'
+import Hero from '../components/home/Hero'
+import Intro from '../components/home/Intro'
+import FeaturedPlaces from '../components/home/FeaturedPlaces'
+import CoffeeStory from '../components/home/CoffeeStory'
+import ExperienceIndex from '../components/home/ExperienceIndex'
+import CultureStory from '../components/home/CultureStory'
+import PhotoRibbon from '../components/home/PhotoRibbon'
+import TravelBrief from '../components/home/TravelBrief'
+import Farewell from '../components/home/Farewell'
+import { usePageTitle } from '../hooks/usePageTitle'
 
-/**
- * Visit Jimma Homepage combining all ten editorial tourism sections.
- */
 function Home() {
+  usePageTitle()
+
   return (
-    <MainLayout transparentNav>
+    <>
       <Hero />
-      <IntroSection />
-      <FeaturedDestinations />
-      <ExperiencesSection />
-      <CoffeeSection />
-      <CultureSection />
-      <GallerySection />
-      <TravelSection />
-      <MapPreview />
-      <CallToAction />
-    </MainLayout>
+      <Intro />
+      <FeaturedPlaces />
+      <CoffeeStory />
+      <ExperienceIndex />
+      <CultureStory />
+      <PhotoRibbon />
+      <TravelBrief />
+      <Farewell />
+    </>
   )
 }
 

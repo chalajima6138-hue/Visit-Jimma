@@ -1,38 +1,34 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import MainLayout from './layouts/MainLayout'
 import Home from './pages/Home'
-import Destinations from './pages/Destinations'
-import DestinationDetails from './pages/DestinationDetails'
-import JimmaCity from './pages/JimmaCity'
-import JimmaZone from './pages/JimmaZone'
-import AreasDirectory from './pages/AreasDirectory'
-import Experiences from './pages/Experiences'
-import Culture from './pages/Culture'
-import GalleryPage from './pages/GalleryPage'
-import TravelGuide from './pages/TravelGuide'
-import About from './pages/About'
-import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
 
+const page = (load) => async () => ({ Component: (await load()).default })
+
+const router = createBrowserRouter([
+  {
+    element: <MainLayout />,
+    HydrateFallback: () => null,
+    children: [
+      { path: '/', element: <Home /> },
+      { path: '/destinations', lazy: page(() => import('./pages/Destinations')) },
+      { path: '/destinations/areas', lazy: page(() => import('./pages/AreasDirectory')) },
+      { path: '/destinations/:id', lazy: page(() => import('./pages/DestinationDetails')) },
+      { path: '/jimma-city', lazy: page(() => import('./pages/JimmaCity')) },
+      { path: '/jimma-zone', lazy: page(() => import('./pages/JimmaZone')) },
+      { path: '/experiences', lazy: page(() => import('./pages/Experiences')) },
+      { path: '/culture', lazy: page(() => import('./pages/Culture')) },
+      { path: '/gallery', lazy: page(() => import('./pages/GalleryPage')) },
+      { path: '/travel-guide', lazy: page(() => import('./pages/TravelGuide')) },
+      { path: '/about', lazy: page(() => import('./pages/About')) },
+      { path: '/contact', lazy: page(() => import('./pages/Contact')) },
+      { path: '*', element: <NotFound /> },
+    ],
+  },
+])
+
 function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/destinations" element={<Destinations />} />
-        <Route path="/destinations/areas" element={<AreasDirectory />} />
-        <Route path="/destinations/:id" element={<DestinationDetails />} />
-        <Route path="/jimma-city" element={<JimmaCity />} />
-        <Route path="/jimma-zone" element={<JimmaZone />} />
-        <Route path="/experiences" element={<Experiences />} />
-        <Route path="/culture" element={<Culture />} />
-        <Route path="/gallery" element={<GalleryPage />} />
-        <Route path="/travel-guide" element={<TravelGuide />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </BrowserRouter>
-  )
+  return <RouterProvider router={router} />
 }
 
 export default App

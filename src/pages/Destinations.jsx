@@ -1,7 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
-import { ArrowRight, Building2, Compass, Map as MapIcon } from 'lucide-react'
-import MainLayout from '../layouts/MainLayout'
+import { useSearchParams } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import DestinationFilters from '../components/DestinationFilters'
 import DestinationCard from '../components/DestinationCard'
@@ -10,211 +8,122 @@ import Button from '../components/Button'
 import { ALL_DESTINATIONS } from '../data/destinations'
 
 const PAGE_SIZE = 9
+const DEFAULTS = { scope: 'All', category: 'All', area: 'All' }
+const AREAS = [...new Set(ALL_DESTINATIONS.map((d) => d.cityOrWoreda))].sort((a, b) => a.localeCompare(b))
+const TRUST = { Verified: 0, 'Partially verified': 1, 'Needs local confirmation': 2 }
 
 function Destinations() {
-  const [searchParams, setSearchParams] = useSearchParams()
-
-  const [searchQuery, setSearchQuery] = useState('')
-  const [selectedScope, setSelectedScope] = useState(
-    searchParams.get('scope') || 'All',
-  )
-  const [selectedCategory, setSelectedCategory] = useState(
-    searchParams.get('category') || 'All Destinations',
-  )
-  const [selectedArea, setSelectedArea] = useState(
-    searchParams.get('area') || 'All',
-  )
-  const [sortBy, setSortBy] = useState('featured')
+  const [params, setParams] = useSearchParams()
+  const [query, setQuery] = useState('')
+  const [sort, setSort] = useState('featured')
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
 
-  const availableAreas = useMemo(() => {
-    const unique = Array.from(
-      new Set(ALL_DESTINATIONS.map((item) => item.cityOrWoreda)),
+  const wantedArea = params.get('area')?.toLowerCase()
+  const filters = {
+    query,
+    sort,
+    scope: params.get('scope') || DEFAULTS.scope,
+    category: params.get('category') || DEFAULTS.category,
+    area: (wantedArea && AREAS.find((area) => area.toLowerCase().includes(wantedArea))) || DEFAULTS.area,
+  }
+  const { scope, category, area } = filters
+
+  const results = useMemo(() => {
+    const text = query.trim().toLowerCase()
+    const matching = ALL_DESTINATIONS.filter(
+      (d) =>
+        (scope === DEFAULTS.scope || d.scope === scope) &&
+        (category === DEFAULTS.category || d.categories.includes(category)) &&
+        (area === DEFAULTS.area || d.cityOrWoreda === area) &&
+        (!text ||
+          `${d.name} ${d.cityOrWoreda} ${d.location} ${d.category} ${d.shortDescription}`.toLowerCase().includes(text)),
     )
-    return unique.sort((a, b) => a.localeCompare(b))
-  }, [])
-
-  const filteredDestinations = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase()
-
-    const matching = ALL_DESTINATIONS.filter((item) => {
-      if (selectedScope !== 'All' && item.scope !== selectedScope) return false
-      if (
-        selectedCategory !== 'All Destinations' &&
-        !item.categories.includes(selectedCategory)
-      ) {
-        return false
-      }
-      if (
-        selectedArea !== 'All' &&
-        !item.cityOrWoreda.toLowerCase().includes(selectedArea.toLowerCase())
-      ) {
-        return false
-      }
-      if (query) {
-        const haystack = `${item.name} ${item.cityOrWoreda} ${item.location} ${item.category} ${item.shortDescription}`.toLowerCase()
-        if (!haystack.includes(query)) return false
-      }
-      return true
-    })
-
-    if (sortBy === 'name-asc') {
-      return [...matching].sort((a, b) => a.name.localeCompare(b.name))
-    }
-    if (sortBy === 'verified-first') {
-      const rank = {
-        Verified: 0,
-        'Partially verified': 1,
-        'Needs local confirmation': 2,
-      }
-      return [...matching].sort(
-        (a, b) => (rank[a.verificationStatus] ?? 3) - (rank[b.verificationStatus] ?? 3),
-      )
-    }
+    if (sort === 'name-asc') matching.sort((a, b) => a.name.localeCompare(b.name))
+    if (sort === 'verified-first') matching.sort((a, b) => TRUST[a.verificationStatus] - TRUST[b.verificationStatus])
     return matching
-  }, [searchQuery, selectedScope, selectedCategory, selectedArea, sortBy])
+  }, [query, scope, category, area, sort])
 
-  const visibleDestinations = filteredDestinations.slice(0, visibleCount)
-  const hasMore = visibleCount < filteredDestinations.length
-
-  const handleReset = () => {
-    setSearchQuery('')
-    setSelectedScope('All')
-    setSelectedCategory('All Destinations')
-    setSelectedArea('All')
-    setSortBy('featured')
+  const handleChange = ({ query: nextQuery, sort: nextSort, ...rest }) => {
     setVisibleCount(PAGE_SIZE)
-    setSearchParams({})
+    if (nextQuery !== undefined) setQuery(nextQuery)
+    if (nextSort !== undefined) setSort(nextSort)
+    if (Object.keys(rest).length === 0) return
+    setParams(
+      (previous) => {
+        const next = new URLSearchParams(previous)
+        Object.entries(rest).forEach(([key, value]) =>
+          value === DEFAULTS[key] ? next.delete(key) : next.set(key, value),
+        )
+        return next
+      },
+      { replace: true, preventScrollReset: true },
+    )
   }
 
+  const reset = () => handleChange({ query: '', ...DEFAULTS })
+  const isFiltered = query || scope !== DEFAULTS.scope || category !== DEFAULTS.category || area !== DEFAULTS.area
+
   return (
-    <MainLayout>
+    <>
       <PageHero
-        eyebrow="Jimma City & Jimma Zone"
-        title="Discover Jimma — From the City to the Countryside"
-        description="Explore the remarkable destinations, natural wonders, cultural heritage, and unforgettable experiences of Jimma Zone."
-        image="/images/jimma-hero-landscape.jpg"
-        imageAlt="Green hills and valleys across Jimma Zone, Ethiopia"
+        title="Destinations"
+        description="Palaces, markets and new public squares in Jimma City. Waterfalls, forests and coffee farms in the zone around it."
         breadcrumbs={[{ label: 'Destinations' }]}
         actions={
           <>
-            <Button variant="gold" size="md" to="/jimma-city">
-              <Building2 className="w-4 h-4" />
-              <span>Explore Jimma City</span>
-            </Button>
-            <Button variant="outlineLight" size="md" to="/jimma-zone">
-              <Compass className="w-4 h-4" />
-              <span>Explore Jimma Zone</span>
-            </Button>
-            <Button variant="outlineLight" size="md" to="/destinations/areas">
-              Woredas &amp; Towns Directory
-            </Button>
+            <Button variant="outline" to="/jimma-city">Jimma City</Button>
+            <Button variant="outline" to="/jimma-zone">Jimma Zone</Button>
           </>
         }
       />
 
-      {/* Discovery Filter & Results */}
-      <section className="section-space-sm bg-cream">
-        <div className="container-editorial space-y-8">
-          <DestinationFilters
-            searchQuery={searchQuery}
-            onSearchChange={(val) => {
-              setSearchQuery(val)
-              setVisibleCount(PAGE_SIZE)
-            }}
-            selectedScope={selectedScope}
-            onScopeChange={(val) => {
-              setSelectedScope(val)
-              setVisibleCount(PAGE_SIZE)
-            }}
-            selectedCategory={selectedCategory}
-            onCategoryChange={(val) => {
-              setSelectedCategory(val)
-              setVisibleCount(PAGE_SIZE)
-            }}
-            selectedArea={selectedArea}
-            onAreaChange={(val) => {
-              setSelectedArea(val)
-              setVisibleCount(PAGE_SIZE)
-            }}
-            sortBy={sortBy}
-            onSortChange={setSortBy}
-            availableAreas={availableAreas}
-            totalCount={ALL_DESTINATIONS.length}
-            filteredCount={filteredDestinations.length}
-            onReset={handleReset}
-          />
-
-          {visibleDestinations.length > 0 ? (
-            <>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
-                {visibleDestinations.map((destination) => (
-                  <DestinationCard
-                    key={destination.id}
-                    destination={destination}
-                    showScopeBadge
-                  />
-                ))}
-              </div>
-
-              {hasMore && (
-                <div className="text-center pt-4">
-                  <Button
-                    variant="secondary"
-                    size="lg"
-                    onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-                  >
-                    Load More Destinations ({filteredDestinations.length - visibleCount} remaining)
-                  </Button>
-                </div>
-              )}
-            </>
-          ) : (
-            <div className="bg-white border border-border rounded-md p-10 text-center max-w-xl mx-auto">
-              <h2 className="heading-sub mb-2">No Matching Destinations</h2>
-              <p className="text-sm text-muted mb-6">
-                Try clearing one of your active filters or explore our full
-                directory of Jimma Zone woredas and towns.
-              </p>
-              <div className="flex flex-wrap justify-center gap-3">
-                <Button variant="primary" onClick={handleReset}>
-                  Reset All Filters
-                </Button>
-                <Button variant="secondary" to="/destinations/areas">
-                  View Woredas Directory
-                </Button>
-              </div>
-            </div>
+      <section className="wrap section-tight">
+        <DestinationFilters filters={filters} onChange={handleChange} areas={AREAS} />
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
+          <p role="status" className="text-muted">
+            {results.length} {results.length === 1 ? 'place' : 'places'}
+          </p>
+          {isFiltered && (
+            <button type="button" onClick={reset} className="link min-h-11">Clear filters</button>
           )}
         </div>
-      </section>
 
-      {/* Regional Interactive Map */}
-      <section className="section-space-sm bg-white border-t border-border">
-        <div className="container-editorial space-y-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <div className="inline-flex items-center gap-2 text-eyebrow text-coffee mb-2">
-                <MapIcon className="w-4 h-4" aria-hidden="true" />
-                <span>Interactive Regional Map</span>
-              </div>
-              <h2 className="heading-section">
-                Explore Mapped Locations Across Jimma
-              </h2>
+        {results.length > 0 ? (
+          <>
+            <h2 className="sr-only">Places</h2>
+            <div className="mt-6 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+              {results.slice(0, visibleCount).map((destination) => (
+                <DestinationCard key={destination.id} destination={destination} />
+              ))}
             </div>
-            <Link
-              to="/jimma-zone"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-coffee"
-            >
-              <span>Browse by Woreda</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            {visibleCount < results.length && (
+              <div className="mt-16 text-center">
+                <Button variant="outline" onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}>
+                  Show {Math.min(PAGE_SIZE, results.length - visibleCount)} more places
+                </Button>
+              </div>
+            )}
+          </>
+        ) : (
+          <div className="py-16">
+            <h2 className="t-section">No places match</h2>
+            <p className="t-body mt-4 max-w-[52ch] text-muted">
+              Try a broader word or clear the filters. You can also look by town
+              in the list of woredas.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button onClick={reset}>Clear filters</Button>
+              <Button variant="outline" to="/destinations/areas">Woredas and towns</Button>
+            </div>
           </div>
-
-          <DestinationMap destinations={ALL_DESTINATIONS} />
-        </div>
+        )}
       </section>
-    </MainLayout>
+
+      <section className="wrap section-tight">
+        <h2 className="t-section mb-8">On the map</h2>
+        <DestinationMap destinations={ALL_DESTINATIONS} />
+      </section>
+    </>
   )
 }
 
