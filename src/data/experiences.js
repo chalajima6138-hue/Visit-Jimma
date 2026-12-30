@@ -9,7 +9,7 @@ export const EXPERIENCES = [
     description:
       'Follow the journey of southwestern Ethiopian coffee from shaded hillside gardens to traditional clay-pot roasting and freshly brewed buna.',
     image: '/images/coffee-ceremony-jebena.jpg',
-    alt: 'Traditional Ethiopian clay jebena coffee pot and porcelain cups during a coffee ceremony',
+    alt: 'Patterned jebena coffee pot and matching cups on a woven tray',
     to: '/experiences',
     featured: true,
     relatedSlugs: ['jimma-coffee-landscapes', 'choche-coffee-heritage', 'coffee-pot-monument'],
@@ -30,8 +30,8 @@ export const EXPERIENCES = [
     title: 'Walk through royal Jimma',
     description:
       'Walk the grounds of Abba Jifar Palace and examine preserved woodwork and regional heirlooms at the Jimma Museum.',
-    image: '/images/abba-jifar-architecture.jpg',
-    alt: 'Architectural facade of King Abba Jifar Palace in Jimma, Ethiopia',
+    image: '/images/abba-jifar-doorway.jpg',
+    alt: 'Green hills seen through a dark timber doorway at Abba Jifar Palace',
     to: '/destinations/abba-jifar-palace',
     featured: false,
     relatedSlugs: ['abba-jifar-palace', 'jimma-museum'],
@@ -52,8 +52,8 @@ export const EXPERIENCES = [
     title: 'Eat from a shared plate',
     description:
       'Experience regional Oromo and Ethiopian culinary traditions centered on communal meals, fresh dairy, local grains, and spiced stews.',
-    image: '/images/jimma-highlands-farming.jpg',
-    alt: 'Farmers tending fertile green agricultural fields in the Jimma highlands',
+    image: '/images/roasted-barley.jpg',
+    alt: 'Roasted barley in a red and green woven basket',
     to: '/culture',
     featured: false,
     relatedSlugs: ['jimma-central-market', 'galma-shanan-gibe'],
@@ -87,7 +87,7 @@ export const ALL_EXPERIENCES = [
     title: 'Join a coffee ceremony',
     category: 'Coffee and culture',
     image: '/images/coffee-ceremony-jebena.jpg',
-    alt: 'Ethiopian clay jebena pot and coffee cups',
+    alt: 'Patterned jebena coffee pot and matching cups on a woven tray',
     description:
       'Experience the unhurried ritual of washing, roasting green beans over charcoal, grinding, and sharing three rounds of freshly brewed buna.',
     relatedSlugs: ['galma-shanan-gibe', 'coffee-pot-monument'],
@@ -96,8 +96,8 @@ export const ALL_EXPERIENCES = [
     id: 'historical-exploration-full',
     title: 'Visit the palace and museum',
     category: 'Heritage',
-    image: '/images/abba-jifar-palace.jpg',
-    alt: 'Abba Jifar Palace in Jiren, Jimma',
+    image: '/images/abba-jifar-doorway.jpg',
+    alt: 'Green hills seen through a dark timber doorway at Abba Jifar Palace',
     description:
       'Discover the legacy of the five Gibe monarchies (Shanan Gibe) from Abba Jifar Palace on Jiren Hill to the galleries of Jimma Museum.',
     relatedSlugs: ['abba-jifar-palace', 'jimma-museum'],
@@ -136,8 +136,8 @@ export const ALL_EXPERIENCES = [
     id: 'local-food-experiences',
     title: 'Share a local meal',
     category: 'Culture',
-    image: '/images/jimma-central-market.jpg',
-    alt: 'A basket of eggs for sale beside a blue wall in Jimma',
+    image: '/images/roasted-barley.jpg',
+    alt: 'Roasted barley in a red and green woven basket',
     description:
       'Sample wholesome regional dishes built on teff, enset, local spices, highland honey, and dairy alongside warm Jimma hospitality.',
     relatedSlugs: ['jimma-central-market', 'coffee-cup-plaza'],

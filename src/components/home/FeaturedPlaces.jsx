@@ -6,8 +6,8 @@ const place = (slug) => ALL_DESTINATIONS.find((d) => d.slug === slug)
 
 const PALACE = {
   ...place('abba-jifar-palace'),
-  image: '/images/abba-jifar-architecture.jpg',
-  alt: 'Timber upper gallery of Abba Jifar Palace',
+  image: '/images/abba-jifar-doorway.jpg',
+  alt: 'Green hills seen through a dark timber doorway at Abba Jifar Palace',
 }
 
 function FeaturedPlaces() {

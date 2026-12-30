@@ -4,11 +4,12 @@ import { useLightbox } from '../../hooks/useLightbox'
 import { FULL_GALLERY_ITEMS } from '../../data/gallery'
 
 const PICKS = [
-  ['g-roasting-pan', 'aspect-[3/2]'],
+  ['g-palace-doorway', 'aspect-[2/3]'],
   ['g-market-craft', 'aspect-[4/5]'],
   ['g-merkato', 'aspect-[3/2]'],
   ['g-avenue', 'aspect-[2/3]'],
   ['g-street-life', 'aspect-[5/3]'],
+  ['g-minaret', 'aspect-[2/3]'],
   ['g-farming', 'aspect-[3/2]'],
 ]
 const ITEMS = PICKS.map(([id, ratio]) => ({ ...FULL_GALLERY_ITEMS.find((item) => item.id === id), ratio }))
