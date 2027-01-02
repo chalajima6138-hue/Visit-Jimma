@@ -66,9 +66,9 @@ function Destinations() {
   return (
     <>
       <PageHero
-        title="Destinations"
-        description="Palaces, markets and new public squares in Jimma City. Waterfalls, forests and coffee farms in the zone around it."
-        breadcrumbs={[{ label: 'Destinations' }]}
+        title="Places"
+        description="Everything we cover in the city and the zone around it."
+        breadcrumbs={[{ label: 'Places' }]}
         actions={
           <>
             <Button variant="outline" to="/jimma-city">Jimma City</Button>
@@ -91,13 +91,13 @@ function Destinations() {
         {results.length > 0 ? (
           <>
             <h2 className="sr-only">Places</h2>
-            <div className="mt-6 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
               {results.slice(0, visibleCount).map((destination) => (
                 <DestinationCard key={destination.id} destination={destination} />
               ))}
             </div>
             {visibleCount < results.length && (
-              <div className="mt-16 text-center">
+              <div className="mt-12 text-center">
                 <Button variant="outline" onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}>
                   Show {Math.min(PAGE_SIZE, results.length - visibleCount)} more places
                 </Button>
@@ -108,8 +108,7 @@ function Destinations() {
           <div className="py-16">
             <h2 className="t-section">No places match</h2>
             <p className="t-body mt-4 max-w-[52ch] text-muted">
-              Try a broader word or clear the filters. You can also look by town
-              in the list of woredas.
+              Try a broader word or clear the filters.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button onClick={reset}>Clear filters</Button>

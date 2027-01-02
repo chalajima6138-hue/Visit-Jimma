@@ -4,15 +4,15 @@ import { ChevronDown, Menu, X } from 'lucide-react'
 import Logo from './Logo'
 import { NAV_ITEMS } from '../data/navigation'
 
-const inDestinations = (path) =>
-  path.startsWith('/destinations') || path === '/jimma-city' || path === '/jimma-zone'
+const inGroup = (item, path) =>
+  item.children.some(({ to }) => path === to || path.startsWith(`${to}/`))
 
 /** Site header. White text over the home film, solid white once scrolled. */
 function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [openAt, setOpenAt] = useState(null) // path the mobile menu was opened on
-  const [submenu, setSubmenu] = useState(false)
-  const submenuRef = useRef(null)
+  const [submenu, setSubmenu] = useState(null) // label of the open group
+  const navRef = useRef(null)
   const { pathname } = useLocation()
 
   const isHome = pathname === '/'
@@ -30,10 +30,10 @@ function Navbar() {
     const onKey = (event) => {
       if (event.key !== 'Escape') return
       setOpenAt(null)
-      setSubmenu(false)
+      setSubmenu(null)
     }
     const onPointer = (event) => {
-      if (!submenuRef.current?.contains(event.target)) setSubmenu(false)
+      if (!navRef.current?.contains(event.target)) setSubmenu(null)
     }
     window.addEventListener('keydown', onKey)
     window.addEventListener('pointerdown', onPointer)
@@ -59,28 +59,28 @@ function Navbar() {
       <div className="wrap flex h-[4.5rem] items-center justify-between md:h-20">
         <Logo />
 
-        <nav aria-label="Main" className="hidden items-center lg:flex">
+        <nav ref={navRef} aria-label="Main" className="hidden items-center lg:flex">
           {NAV_ITEMS.map((item) =>
             item.children ? (
-              <div key={item.label} ref={submenuRef} className="relative">
+              <div key={item.label} className="relative">
                 <button
                   type="button"
-                  aria-expanded={submenu}
-                  onClick={() => setSubmenu((open) => !open)}
-                  className={linkClass(inDestinations(pathname))}
+                  aria-expanded={submenu === item.label}
+                  onClick={() => setSubmenu(submenu === item.label ? null : item.label)}
+                  className={linkClass(inGroup(item, pathname))}
                 >
                   {item.label}
-                  <ChevronDown className={`size-4 transition-transform duration-200 ${submenu ? 'rotate-180' : ''}`} aria-hidden="true" />
+                  <ChevronDown className={`size-4 transition-transform duration-200 ${submenu === item.label ? 'rotate-180' : ''}`} aria-hidden="true" />
                 </button>
-                {submenu && (
-                  <ul className="absolute left-0 top-full w-60 rounded-[4px] bg-white py-2 text-ink shadow-[0_18px_50px_-12px_rgb(20_38_27/0.35)]">
+                {submenu === item.label && (
+                  <ul className="absolute left-0 top-full w-56 rounded-[10px] bg-white py-2 text-ink shadow-[0_18px_50px_-12px_rgb(20_38_27/0.35)]">
                     {item.children.map((sub) => (
                       <li key={sub.to}>
                         <NavLink
                           to={sub.to}
                           end
                           viewTransition
-                          onClick={() => setSubmenu(false)}
+                          onClick={() => setSubmenu(null)}
                           className="block px-5 py-2.5 font-medium hover:bg-mist aria-[current=page]:text-cherry"
                         >
                           {sub.label}
@@ -112,28 +112,26 @@ function Navbar() {
 
       {menuOpen && (
         <nav id="mobile-menu" aria-label="Main" className="h-[calc(100svh-4.5rem)] overflow-y-auto bg-white lg:hidden">
-          <ul className="wrap py-6">
+          <ul className="wrap grid gap-6 py-6 sm:grid-cols-2">
             {NAV_ITEMS.map((item) => (
-              <li key={item.label} className="border-b border-line py-1">
-                <NavLink
-                  to={item.to}
-                  end
-                  viewTransition
-                  onClick={() => setOpenAt(null)}
-                  className="block py-3 font-display text-3xl aria-[current=page]:text-cherry"
-                >
-                  {item.label}
-                </NavLink>
-                {item.children && (
-                  <ul className="flex flex-wrap gap-x-6 pb-3">
-                    {item.children.slice(1).map((sub) => (
-                      <li key={sub.to}>
-                        <NavLink to={sub.to} end viewTransition onClick={() => setOpenAt(null)} className="inline-flex min-h-11 items-center font-medium text-muted aria-[current=page]:text-cherry">
-                          {sub.label}
-                        </NavLink>
-                      </li>
-                    ))}
-                  </ul>
+              <li key={item.label} className="border-t border-line pt-4">
+                {item.children ? (
+                  <>
+                    <h2 className="text-2xl">{item.label}</h2>
+                    <ul className="mt-1">
+                      {item.children.map((sub) => (
+                        <li key={sub.to}>
+                          <NavLink to={sub.to} end viewTransition onClick={() => setOpenAt(null)} className="flex min-h-11 items-center font-medium text-muted aria-[current=page]:text-cherry">
+                            {sub.label}
+                          </NavLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <NavLink to={item.to} viewTransition onClick={() => setOpenAt(null)} className="block font-display text-2xl aria-[current=page]:text-cherry">
+                    {item.label}
+                  </NavLink>
                 )}
               </li>
             ))}

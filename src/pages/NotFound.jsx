@@ -4,7 +4,7 @@ import { usePageTitle } from '../hooks/usePageTitle'
 
 function NotFound({
   title = 'This page is not here',
-  message = 'The link may be old or mistyped. The destinations page lists every place we cover.',
+  message = 'The link may be old or mistyped. The places page lists everything we cover.',
 }) {
   usePageTitle(title)
 
@@ -14,7 +14,7 @@ function NotFound({
         <h1 className="t-page">{title}</h1>
         <p className="t-lead mt-6 max-w-[44ch] text-muted">{message}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button to="/destinations">See all destinations</Button>
+          <Button to="/destinations">See all places</Button>
           <Button variant="outline" to="/">Go to the homepage</Button>
         </div>
       </div>

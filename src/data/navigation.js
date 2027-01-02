@@ -1,27 +1,34 @@
 export const NAV_ITEMS = [
   {
-    label: 'Destinations',
-    to: '/destinations',
+    label: 'Places',
     children: [
-      { label: 'All destinations', to: '/destinations' },
+      { label: 'All places', to: '/destinations' },
       { label: 'Jimma City', to: '/jimma-city' },
       { label: 'Jimma Zone', to: '/jimma-zone' },
       { label: 'Woredas and towns', to: '/destinations/areas' },
     ],
   },
-  { label: 'Experiences', to: '/experiences' },
-  { label: 'Culture', to: '/culture' },
-  { label: 'Gallery', to: '/gallery' },
-  { label: 'Travel guide', to: '/travel-guide' },
+  {
+    label: 'Things to do',
+    children: [
+      { label: 'Experiences', to: '/experiences' },
+      { label: 'Culture', to: '/culture' },
+    ],
+  },
+  {
+    label: 'Photos and 360°',
+    children: [
+      { label: 'Gallery', to: '/gallery' },
+      { label: '360° views', to: '/360-views' },
+    ],
+  },
+  {
+    label: 'Plan a visit',
+    children: [
+      { label: 'Travel guide', to: '/travel-guide' },
+      { label: 'Request a trip', to: '/plan-a-trip' },
+    ],
+  },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
-]
-
-export const FOOTER_HIGHLIGHTS = [
-  { label: 'Jimma City', to: '/jimma-city' },
-  { label: 'Jimma Zone', to: '/jimma-zone' },
-  { label: 'Woredas and towns', to: '/destinations/areas' },
-  { label: 'Abba Jifar Palace', to: '/destinations/abba-jifar-palace' },
-  { label: 'Galma Shanan Gibe', to: '/destinations/galma-shanan-gibe' },
-  { label: 'Belete-Gera Forest', to: '/destinations/belete-gera-forest' },
 ]

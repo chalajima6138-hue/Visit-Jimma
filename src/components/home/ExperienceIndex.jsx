@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Button from '../Button'
+import SectionHead from '../SectionHead'
 import { EXPERIENCES } from '../../data/experiences'
 
 /** Things to do as an index of names. Pointing at one brings up its photograph. */
@@ -9,11 +10,8 @@ function ExperienceIndex() {
 
   return (
     <section className="wrap section">
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <h2 className="t-section">Things to do</h2>
-        <Button variant="outline" to="/experiences">All experiences</Button>
-      </div>
-      <div className="mt-12 grid gap-x-16 lg:mt-16 lg:grid-cols-12">
+      <SectionHead title="Things to do" action={<Button variant="outline" to="/experiences">All experiences</Button>} />
+      <div className="grid gap-x-16 lg:grid-cols-12">
         <ul className="lg:col-span-7">
           {EXPERIENCES.map((item, index) => (
             <li key={item.id} className="border-b border-line first:border-t">
@@ -22,25 +20,20 @@ function ExperienceIndex() {
                 viewTransition
                 onPointerEnter={() => setActive(index)}
                 onFocus={() => setActive(index)}
-                className="grid grid-cols-[5.5rem_1fr] items-center gap-5 py-5 transition-colors hover:text-cherry lg:block lg:py-7"
+                className="grid grid-cols-[5.5rem_1fr] items-center gap-5 py-3 transition-colors hover:text-cherry lg:block lg:py-5"
               >
                 <span className="photo aspect-square lg:hidden">
                   <img src={item.image} alt="" loading="lazy" />
                 </span>
-                <span>
-                  <span className={`block font-display text-[clamp(1.5rem,3vw,2.75rem)] leading-tight tracking-[-0.01em] transition-colors ${index === active ? 'lg:text-cherry' : ''}`}>
-                    {item.title}
-                  </span>
-                  <span className="mt-1.5 block max-w-[62ch] text-[0.9375rem] leading-relaxed text-muted lg:text-base">
-                    {item.description}
-                  </span>
+                <span className={`font-display text-[clamp(1.375rem,2.4vw,2.25rem)] leading-tight transition-colors ${index === active ? 'lg:text-cherry' : ''}`}>
+                  {item.title}
                 </span>
               </Link>
             </li>
           ))}
         </ul>
         <div className="hidden lg:col-span-5 lg:block">
-          <div className="photo sticky top-28 aspect-[4/5]">
+          <div className="photo relative h-full min-h-[26rem]">
             {EXPERIENCES.map((item, index) => (
               <img
                 key={item.id}

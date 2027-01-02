@@ -6,8 +6,6 @@ export const EXPERIENCES = [
   {
     id: 'coffee-tourism',
     title: 'Follow the coffee',
-    description:
-      'Follow the journey of southwestern Ethiopian coffee from shaded hillside gardens to traditional clay-pot roasting and freshly brewed buna.',
     image: '/images/coffee-pouring.jpg',
     alt: 'Coffee pouring from a jebena beside smoking charcoal',
     to: '/experiences',
@@ -17,8 +15,6 @@ export const EXPERIENCES = [
   {
     id: 'cultural-experiences',
     title: 'Spend time with Oromo culture',
-    description:
-      'Engage with living Oromo heritage through community hospitality, handwoven cotton textiles, storytelling, and seasonal celebrations.',
     image: '/images/woven-trim-dress.jpg',
     alt: 'A person in a white dress with green and gold woven trim, seen from behind, facing a waterfall',
     to: '/culture',
@@ -28,8 +24,6 @@ export const EXPERIENCES = [
   {
     id: 'historical-exploration',
     title: 'Walk through royal Jimma',
-    description:
-      'Walk the grounds of Abba Jifar Palace and examine preserved woodwork and regional heirlooms at the Jimma Museum.',
     image: '/images/abba-jifar-doorway.jpg',
     alt: 'Green hills seen through a dark timber doorway at Abba Jifar Palace',
     to: '/destinations/abba-jifar-palace',
@@ -39,8 +33,6 @@ export const EXPERIENCES = [
   {
     id: 'nature-sightseeing',
     title: 'Get out into the hills',
-    description:
-      'Explore Jimma’s evergreen hills, botanical greenery, and the calm waters of Lake Boye along the Awetu river valley.',
     image: '/images/waterfall-trees.jpg',
     alt: 'A brown, rain-swollen waterfall seen through leafy branches',
     to: '/destinations/lake-boye',
@@ -50,8 +42,6 @@ export const EXPERIENCES = [
   {
     id: 'local-food-traditions',
     title: 'Eat from a shared plate',
-    description:
-      'Experience regional Oromo and Ethiopian culinary traditions centered on communal meals, fresh dairy, local grains, and spiced stews.',
     image: '/images/coffee-by-waterfall.jpg',
     alt: 'A carved bench, coffee pot and fresh fruit set out beside a waterfall',
     to: '/culture',
@@ -61,8 +51,6 @@ export const EXPERIENCES = [
   {
     id: 'community-experiences',
     title: 'Meet makers and traders',
-    description:
-      'Meet local craftspeople and traders across Jimma’s open markets, discovering natural woodcraft, woven goods, and warm daily encounters.',
     image: '/images/craft-stall.jpg',
     alt: 'Woven discs, postcards and a carved giraffe on the shelves of a craft stall',
     to: '/destinations/jimma-central-market',
@@ -78,8 +66,7 @@ export const ALL_EXPERIENCES = [
     category: 'Coffee',
     image: '/images/jimma-coffee-farm.jpg',
     alt: 'Ripe red coffee cherries on shaded trees in Jimma highlands',
-    description:
-      'Visit smallholder shade-grown coffee plots across Manna, Gomma, and Choche to learn how native canopy supports Coffea arabica.',
+    description: 'See Arabica growing under native shade trees.',
     relatedSlugs: ['jimma-coffee-landscapes', 'choche-coffee-heritage'],
   },
   {
@@ -88,8 +75,7 @@ export const ALL_EXPERIENCES = [
     category: 'Coffee and culture',
     image: '/images/jebena-and-cups.jpg',
     alt: 'A black jebena among white coffee cups on carved round tables',
-    description:
-      'Experience the unhurried ritual of washing, roasting green beans over charcoal, grinding, and sharing three rounds of freshly brewed buna.',
+    description: 'Green beans roasted over charcoal, then three rounds of coffee.',
     relatedSlugs: ['galma-shanan-gibe', 'coffee-pot-monument'],
   },
   {
@@ -98,8 +84,7 @@ export const ALL_EXPERIENCES = [
     category: 'Heritage',
     image: '/images/abba-jifar-doorway.jpg',
     alt: 'Green hills seen through a dark timber doorway at Abba Jifar Palace',
-    description:
-      'Discover the legacy of the five Gibe monarchies (Shanan Gibe) from Abba Jifar Palace on Jiren Hill to the galleries of Jimma Museum.',
+    description: 'From Jiren Hill to the museum in town.',
     relatedSlugs: ['abba-jifar-palace', 'jimma-museum'],
   },
   {
@@ -108,8 +93,7 @@ export const ALL_EXPERIENCES = [
     category: 'Nature',
     image: '/images/waterfall-wide.jpg',
     alt: 'Brown water pouring over a wide rock face beneath green plants',
-    description:
-      'Venture beyond the city toward cascades in Seka Chekorsa, Kolombo and Doggajja in Gomma, Dedo’s highland falls, and Sokoru’s Gibe Waterfall.',
+    description: 'Seka, Kolombo, Doggajja and the falls in Dedo and Sokoru.',
     relatedSlugs: ['seka-waterfalls', 'gomma-waterfalls-caves', 'dungee-lake-dedo', 'gibe-waterfall'],
   },
   {
@@ -118,8 +102,7 @@ export const ALL_EXPERIENCES = [
     category: 'Nature',
     image: '/images/waterfall-trees.jpg',
     alt: 'A brown, rain-swollen waterfall seen through leafy branches',
-    description:
-      'Explore parts of the Belete-Gera Forest Priority Area—home to towering indigenous trees, wild coffee understory, woodland birds, and forest honey.',
+    description: 'Old trees, wild coffee, birds and forest honey.',
     relatedSlugs: ['belete-gera-forest', 'wara-cave', 'fincadeda-waterfalls'],
   },
   {
@@ -128,8 +111,7 @@ export const ALL_EXPERIENCES = [
     category: 'Culture',
     image: '/images/woven-trim-dress.jpg',
     alt: 'A person in a white dress with green and gold woven trim, seen from behind, facing a waterfall',
-    description:
-      'Celebrate Oromo traditions, music, handwoven cotton textiles, and community festivals anchored around venues like Galma Shanan Gibe.',
+    description: 'Music, woven cotton and festivals around Galma Shanan Gibe.',
     relatedSlugs: ['galma-shanan-gibe', 'jimma-creative-hub'],
   },
   {
@@ -138,8 +120,7 @@ export const ALL_EXPERIENCES = [
     category: 'Culture',
     image: '/images/coffee-by-waterfall.jpg',
     alt: 'A carved bench, coffee pot and fresh fruit set out beside a waterfall',
-    description:
-      'Sample wholesome regional dishes built on teff, enset, local spices, highland honey, and dairy alongside warm Jimma hospitality.',
+    description: 'Teff, enset, local spices, honey and fresh dairy.',
     relatedSlugs: ['jimma-central-market', 'coffee-cup-plaza'],
   },
   {
@@ -148,8 +129,7 @@ export const ALL_EXPERIENCES = [
     category: 'City and landscape',
     image: '/images/awetu-walkway-night.jpg',
     alt: 'A green elevated walkway painted with coffee cups, above an avenue at night',
-    description:
-      'Pair morning views from Jiren Hill and misty Lake Boye wetlands with afternoon walks along Jimma’s modern Awetu riverside and corridor plazas.',
+    description: 'Morning on Jiren Hill, evening along the Awetu.',
     relatedSlugs: ['awetu-riverside-park', 'jimma-city-corridor', 'lake-boye'],
   },
   {
@@ -158,8 +138,7 @@ export const ALL_EXPERIENCES = [
     category: 'Community',
     image: '/images/craft-stall.jpg',
     alt: 'Woven discs, postcards and a carved giraffe on the shelves of a craft stall',
-    description:
-      'Connect with basket weavers, woodcarvers, market vendors, and young creators working inside the restored Jimma Creative Hub.',
+    description: 'Basketry, carving and young makers at work.',
     relatedSlugs: ['jimma-creative-hub', 'jimma-central-market'],
   },
   {
@@ -168,8 +147,7 @@ export const ALL_EXPERIENCES = [
     category: 'Nature',
     image: '/images/lake-boye.jpg',
     alt: 'Calm reeds and waterbirds at Lake Boye',
-    description:
-      'Enjoy birdwatching at Lake Boye, highland trekking toward Dedo’s Qooraa Mountain and Dungee Lake, and peaceful countryside walks.',
+    description: 'Quiet reeds and water birds near the city.',
     relatedSlugs: ['lake-boye', 'dungee-lake-dedo'],
   },
 ]

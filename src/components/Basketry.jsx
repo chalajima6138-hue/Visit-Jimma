@@ -1,6 +1,6 @@
 /**
  * Generated pattern based on the coiled baskets of the region, seen from above.
- * Stands in wherever a place has no licensed photograph yet. Each ring is one
+ * Stands in wherever a place has no photograph yet. Each ring is one
  * coil; coloured stitches step wider and narrower ring by ring to form diamonds.
  */
 const PALETTES = [

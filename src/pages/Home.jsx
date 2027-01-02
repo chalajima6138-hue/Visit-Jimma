@@ -1,11 +1,11 @@
 import Hero from '../components/home/Hero'
-import Intro from '../components/home/Intro'
-import FeaturedPlaces from '../components/home/FeaturedPlaces'
-import CoffeeStory from '../components/home/CoffeeStory'
+import PlaceTypes from '../components/home/PlaceTypes'
+import PlaceGroups from '../components/home/PlaceGroups'
+import CoffeeBand from '../components/home/CoffeeBand'
 import ExperienceIndex from '../components/home/ExperienceIndex'
-import CultureStory from '../components/home/CultureStory'
+import Tours from '../components/home/Tours'
 import PhotoRibbon from '../components/home/PhotoRibbon'
-import TravelBrief from '../components/home/TravelBrief'
+import PlanVisit from '../components/home/PlanVisit'
 import Farewell from '../components/home/Farewell'
 import { usePageTitle } from '../hooks/usePageTitle'
 
@@ -15,13 +15,13 @@ function Home() {
   return (
     <>
       <Hero />
-      <Intro />
-      <FeaturedPlaces />
-      <CoffeeStory />
+      <PlaceTypes />
+      <PlaceGroups />
+      <CoffeeBand />
       <ExperienceIndex />
-      <CultureStory />
       <PhotoRibbon />
-      <TravelBrief />
+      <Tours />
+      <PlanVisit />
       <Farewell />
     </>
   )

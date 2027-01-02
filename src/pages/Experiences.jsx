@@ -17,7 +17,7 @@ function Experiences() {
     <>
       <PageHero
         title="Things to do"
-        description="Walk a coffee farm, sit through three rounds of a coffee ceremony, or spend a day looking for waterfalls."
+        description="Coffee, culture, history and time outdoors."
         image="/images/jebena-and-cups.jpg"
         imageAlt="A black jebena among white coffee cups on carved round tables"
         focus="50% 30%"
@@ -26,7 +26,7 @@ function Experiences() {
       />
       <section className="wrap section-tight">
         <Chips label="Kind of experience" options={CATEGORIES} value={category} onChange={setCategory} />
-        <div className="mt-12 grid gap-x-12 gap-y-16 md:grid-cols-2 lg:gap-y-24">
+        <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((item) => {
             const places = item.relatedSlugs.map((slug) => ALL_DESTINATIONS.find((d) => d.slug === slug)).filter(Boolean)
             return (
@@ -34,10 +34,9 @@ function Experiences() {
                 <div className="photo aspect-[3/2]">
                   <DestinationVisual image={item.image} alt={item.alt} seed={item.id} />
                 </div>
-                <h2 className="mt-6 text-[clamp(1.625rem,2.6vw,2.375rem)] leading-tight">{item.title}</h2>
-                <p className="t-body mt-3 max-w-[60ch] text-muted">{item.description}</p>
-                <p className="mt-4 max-w-[60ch] leading-loose">
-                  Where:{' '}
+                <h2 className="t-item mt-4">{item.title}</h2>
+                <p className="mt-1.5 leading-relaxed text-muted">{item.description}</p>
+                <p className="mt-2 leading-loose">
                   {places.map((place, index) => (
                     <span key={place.slug}>
                       {index > 0 && ', '}

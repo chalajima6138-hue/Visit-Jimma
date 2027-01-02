@@ -5,13 +5,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "api": "npm run places && node scripts/php.mjs",
+    "api:setup": "node scripts/php.mjs setup",
+    "places": "node scripts/export-places.mjs",
+    "build": "npm run places && vite build",
     "lint": "oxlint",
     "preview": "vite preview"
   },
   "dependencies": {
     "@fontsource-variable/hanken-grotesk": "^6.0.2",
     "@fontsource/radley": "^6.0.1",
+    "@photo-sphere-viewer/core": "^5.15.1",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.92.0",
     "react": "^19.3.1",

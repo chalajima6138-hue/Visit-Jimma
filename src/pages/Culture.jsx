@@ -2,20 +2,20 @@ import PageHero from '../components/PageHero'
 import Button from '../components/Button'
 
 const KINGDOMS = [
-  ['Jimma', 'Centred on Jiren and known for King Abba Jifar II, regional trade and its palace architecture.'],
-  ['Gomma', 'In the western coffee highlands, around today’s Gomma Woreda and Agaro.'],
-  ['Gera', 'On the edge of the Belete-Gera forest uplands.'],
-  ['Limmu-Ennarea', 'The northern Gibe state, known for its trade links and highland Limu coffee.'],
-  ['Gumma', 'Associated with the west of the zone and today’s Gumay Woreda.'],
+  ['Jimma', 'Ruled from Jiren, home of King Abba Jifar II'],
+  ['Gomma', 'Coffee highlands around today’s Agaro'],
+  ['Gera', 'On the edge of the Belete-Gera forest'],
+  ['Limmu-Ennarea', 'In the north, known for trade and coffee'],
+  ['Gumma', 'In the west, near today’s Gumay Woreda'],
 ]
 
 const TRADITIONS = [
-  ['Community values', 'Life in Jimma is anchored in Oromo values of mutual respect (safuu), solidarity between neighbours and hospitality toward guests. Seasonal celebrations of gratitude bring generations together.'],
-  ['Clothing', 'Handwoven white cotton with bright woven borders is worn at weddings, celebrations and cultural days, with beaded ornaments and woven accessories.'],
-  ['Music, poetry and dance', 'Melody, percussion and regional dances accompany harvests, celebrations and storytelling, in the city and in the rural woredas.'],
-  ['Shared meals', 'People eat together from shared plates: injera, grain and enset dishes, spiced stews, fresh dairy and forest honey from the surrounding highlands.'],
-  ['The coffee ceremony', 'Green beans are washed, roasted over charcoal and brewed in a clay jebena. Guests stay for three rounds, and the talk matters as much as the coffee.'],
-  ['Faith', 'Islamic centres of learning, Ethiopian Orthodox Christian communities and other traditions have long lived side by side here.'],
+  ['Respect and welcome', 'Safuu, or mutual respect, guides how people treat neighbours and guests.'],
+  ['Clothing', 'White handwoven cotton with bright borders, worn at weddings and festivals.'],
+  ['Music and dance', 'Songs, drums and dance for the harvest and every celebration.'],
+  ['Shared meals', 'Injera, enset, stews, fresh dairy and forest honey from one plate.'],
+  ['The coffee ceremony', 'Roasted, ground and brewed in front of you, then poured three times.'],
+  ['Faith', 'Muslim, Orthodox Christian and other communities living side by side.'],
 ]
 
 function Culture() {
@@ -23,7 +23,7 @@ function Culture() {
     <>
       <PageHero
         title="Culture"
-        description="Oromo traditions, the history of five kingdoms, and the food, music and coffee that people share today."
+        description="Five kingdoms, living Oromo traditions, and a lot of coffee."
         image="/images/coffee-by-waterfall.jpg"
         imageAlt="A carved bench, coffee pot and fresh fruit set out beside a waterfall"
         focus="50% 100%"
@@ -34,11 +34,8 @@ function Culture() {
         <div className="lg:col-span-5">
           <h2 className="t-section">The five Gibe kingdoms</h2>
           <p className="t-body mt-6 max-w-[52ch] text-muted">
-            In the 19th century, five Oromo monarchies known together as the
-            Shanan Gibe shaped government, trade and craft across the Gibe River
-            basin. You can follow their history at Abba Jifar Palace and Jimma
-            Museum, and in the five coffee houses of the Galma Shanan Gibe
-            Cultural Centre.
+            In the 19th century these five Oromo monarchies, the Shanan Gibe,
+            shaped trade and craft across the Gibe River basin.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button to="/destinations/abba-jifar-palace">Abba Jifar Palace</Button>
@@ -48,8 +45,8 @@ function Culture() {
         </div>
         <dl className="lg:col-span-7">
           {KINGDOMS.map(([name, note]) => (
-            <div key={name} className="grid gap-x-8 gap-y-1 border-b border-line py-6 first:border-t sm:grid-cols-2 sm:items-baseline">
-              <dt className="font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-tight">{name}</dt>
+            <div key={name} className="grid gap-x-8 gap-y-1 border-b border-line py-4 first:border-t sm:grid-cols-2 sm:items-baseline">
+              <dt className="font-display text-[clamp(1.5rem,2.2vw,2rem)] leading-tight">{name}</dt>
               <dd className="leading-relaxed text-muted">{note}</dd>
             </div>
           ))}
@@ -62,14 +59,14 @@ function Culture() {
           <figcaption className="mt-3 text-muted">Basketry and carvings on a craft stall</figcaption>
         </figure>
         <figure className="md:col-span-5 md:self-end">
-          <div className="photo aspect-[4/5]"><img src="/images/coffee-pouring.jpg" alt="Coffee pouring from a jebena beside smoking charcoal" loading="lazy" /></div>
+          <div className="photo aspect-[4/3] md:aspect-[14/15]"><img src="/images/coffee-pouring.jpg" alt="Coffee pouring from a jebena beside smoking charcoal" loading="lazy" /></div>
           <figcaption className="mt-3 text-muted">Pouring coffee for guests</figcaption>
         </figure>
       </section>
 
       <section className="wrap section">
         <h2 className="t-section">Living traditions</h2>
-        <dl className="mt-12 grid gap-x-14 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <dl className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {TRADITIONS.map(([title, body]) => (
             <div key={title}>
               <dt className="t-item font-display">{title}</dt>
