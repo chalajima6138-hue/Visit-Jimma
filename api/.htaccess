@@ -1,0 +1,10 @@
+Options -Indexes
+RewriteEngine On
+RewriteRule ^admin/?$ admin.php [L]
+RewriteRule ^(admin|index)\.php$ - [L]
+RewriteRule ^ index.php [L]
+
+<IfModule mod_php.c>
+  php_value upload_max_filesize 40M
+  php_value post_max_size 42M
+</IfModule>

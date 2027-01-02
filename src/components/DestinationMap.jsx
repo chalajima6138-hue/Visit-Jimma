@@ -147,7 +147,7 @@ function DestinationMap({
   }
 
   const map = (
-    <div className={`relative isolate overflow-hidden rounded-[4px] ${className}`}>
+    <div className={`relative isolate overflow-hidden rounded-[10px] ${className}`}>
       <div ref={containerRef} role="region" aria-label="Map of places in and around Jimma" className="h-full w-full" />
       <div role="group" aria-label="Map view" className="map-views">
         {Object.keys(VIEWS).map((name) => (

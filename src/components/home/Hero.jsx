@@ -47,11 +47,11 @@ function Hero() {
         <div className="min-w-0 grow">
           <h1 className="hero-word text-cherry-bright">Jimma</h1>
           <p className="t-lead relative mt-4 max-w-[36ch]">
-            Coffee forests, a king’s palace and green highlands in southwestern Ethiopia
+            Coffee, a king’s palace and green highlands in Ethiopia
           </p>
           <div className="hero-actions mt-7 flex max-w-[30rem] flex-col gap-3">
             <Button variant="light" to="/destinations">See the places</Button>
-            <Button variant="outlineLight" to="/travel-guide">Plan a trip</Button>
+            <Button variant="outlineLight" to="/plan-a-trip">Plan a trip</Button>
           </div>
         </div>
         <button

@@ -1,35 +1,20 @@
 import { Link, useParams } from 'react-router-dom'
+import { Plus } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import DestinationCard from '../components/DestinationCard'
+import Panorama from '../components/Panorama'
+import Reviews from '../components/Reviews'
+import Button from '../components/Button'
 import DestinationMap from '../components/DestinationMap'
 import ImageLightbox from '../components/ImageLightbox'
 import NotFound from './NotFound'
 import { useLightbox } from '../hooks/useLightbox'
 import { ALL_DESTINATIONS } from '../data/destinations'
 import { FULL_GALLERY_ITEMS } from '../data/gallery'
-import { getImageSource } from '../data/imageSources'
+import { useTours } from '../hooks/useTours'
 
-const STATUS_NOTE = {
-  Verified: 'Checked against published sources.',
-  'Partially verified': 'Some details still need checking. Confirm locally before you travel.',
-  'Needs local confirmation': 'Based on local reports. Confirm locally before you travel.',
-}
-
-function PhotoCredit({ src }) {
-  const credit = getImageSource(src)
-  if (!credit) return null
-  return (
-    <p className="wrap mt-3 text-sm text-muted">
-      Photo:{' '}
-      {credit.sourceUrl.startsWith('http') ? (
-        <a href={credit.sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-cherry">{credit.attribution}</a>
-      ) : (
-        credit.attribution
-      )}
-      , {credit.license}
-    </p>
-  )
-}
+/** Fees and hours nobody has confirmed are left out; one line says to ask. */
+const confirmed = (text) => text && !/confirm|verif|inquire|check/i.test(text)
 
 function DestinationDetails() {
   const { id } = useParams()
@@ -38,7 +23,7 @@ function DestinationDetails() {
     return (
       <NotFound
         title="We don’t have that place yet"
-        message="The link may be old, or the place is not in our guide. The destinations page lists every place we cover."
+        message="The link may be old, or the place is not in our guide. The places page lists everything we cover."
       />
     )
   }
@@ -68,10 +53,11 @@ function Details({ place }) {
     ['Location', place.location],
     ['Best time', info.bestSeason],
     ['Getting there', info.accessNote],
-    ['Entry', info.feeStatus],
-    ['Hours', info.hoursStatus],
-    ['Source check', `${place.verificationStatus}. ${STATUS_NOTE[place.verificationStatus]}`],
-  ]
+    ['Entry', confirmed(info.feeStatus) && info.feeStatus],
+    ['Hours', confirmed(info.hoursStatus) && info.hoursStatus],
+  ].filter(([, detail]) => detail)
+  const askLocally = !confirmed(info.feeStatus) || !confirmed(info.hoursStatus)
+  const { tours } = useTours(place.slug)
 
   return (
     <>
@@ -82,27 +68,20 @@ function Details({ place }) {
         imageAlt={place.alt}
         seed={place.slug}
         shared
-        breadcrumbs={[{ label: 'Destinations', to: '/destinations' }, { label: place.name }]}
+        breadcrumbs={[{ label: 'Places', to: '/destinations' }, { label: place.name }]}
+        actions={<Button to={`/plan-a-trip?place=${place.slug}`}>Request a trip here</Button>}
       />
-      {place.image ? (
-        <PhotoCredit src={place.image} />
-      ) : (
-        <p className="wrap mt-3 text-sm text-muted">
-          We have no licensed photo of this place yet, so this pattern, based on Jimma basketry, stands in for one.
-        </p>
-      )}
+      {!place.image && <p className="wrap mt-3 text-sm text-muted">Photo coming soon</p>}
 
-      <div className="wrap section-tight grid gap-x-16 gap-y-14 lg:grid-cols-12">
+      <div className="wrap section-tight grid gap-x-16 gap-y-12 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <p className="font-display text-[clamp(1.375rem,2vw,1.75rem)] leading-[1.4]">{place.description}</p>
-          <p className="t-body mt-7 max-w-[68ch] text-muted">{place.background}</p>
-          <h2 className="t-item mt-12">What to look for</h2>
+          <h2 className="t-item">What to look for</h2>
           <ul className="t-body mt-4 list-disc space-y-2 pl-5 marker:text-cherry">
             {place.highlights.map((item) => <li key={item}>{item}</li>)}
           </ul>
 
           {photos.length > 1 && (
-            <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3">
+            <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
               {photos.map((photo, index) => (
                 <button key={photo.src} type="button" onClick={() => lightbox.open(index)} aria-label={`View photo: ${photo.alt}`} className="photo aspect-[4/3]">
                   <img src={photo.src} alt="" loading="lazy" className="transition-transform duration-700 ease-out-expo hover:scale-[1.03]" />
@@ -110,34 +89,58 @@ function Details({ place }) {
               ))}
             </div>
           )}
+
+          <details className="mt-8 border-y border-line">
+            <summary className="flex items-center justify-between gap-6 py-4 font-semibold transition-colors hover:text-cherry">
+              Read more about this place
+              <Plus className="turn size-5 shrink-0" aria-hidden="true" />
+            </summary>
+            <div className="t-body max-w-[68ch] space-y-4 pb-6">
+              <p>{place.description}</p>
+              <p className="text-muted">{place.background}</p>
+              {place.sourceReferences.length > 0 && (
+                <p className="text-muted">
+                  Sources:{' '}
+                  {place.sourceReferences.map((source, index) => (
+                    <span key={source.label}>
+                      {index > 0 && ', '}
+                      <a href={source.url} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-cherry">{source.label}</a>
+                    </span>
+                  ))}
+                </p>
+              )}
+            </div>
+          </details>
         </div>
 
-        <aside className="lg:col-span-5">
-          <div className="bg-mist p-7 md:p-9">
-            <h2 className="t-item">Planning a visit</h2>
-            <dl className="mt-6 space-y-5">
-              {facts.map(([term, detail]) => (
-                <div key={term}>
-                  <dt className="font-semibold">{term}</dt>
-                  <dd className="mt-0.5 leading-relaxed text-muted">{detail}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          {place.sourceReferences.length > 0 && (
-            <>
-              <h2 className="mt-8 font-sans font-semibold">Sources</h2>
-              <ul className="mt-2 space-y-1.5">
-                {place.sourceReferences.map((source) => (
-                  <li key={source.label}>
-                    <a href={source.url} target="_blank" rel="noreferrer" className="text-muted underline underline-offset-4 hover:text-cherry">{source.label}</a>
-                  </li>
-                ))}
-              </ul>
-            </>
+        <aside className="self-start rounded-[10px] bg-mist p-7 lg:col-span-5">
+          <h2 className="t-item">Planning a visit</h2>
+          <dl className="mt-5 space-y-4">
+            {facts.map(([term, detail]) => (
+              <div key={term}>
+                <dt className="font-semibold">{term}</dt>
+                <dd className="mt-0.5 leading-relaxed text-muted">{detail}</dd>
+              </div>
+            ))}
+          </dl>
+          {(askLocally || place.verificationStatus !== 'Verified') && (
+            <p className="mt-5 border-t border-ink/15 pt-4 text-[0.9375rem] text-muted">
+              {place.verificationStatus === 'Verified'
+                ? 'Ask locally about entry fees and opening hours.'
+                : 'Some details here are not confirmed yet. Ask locally before you go.'}
+            </p>
           )}
         </aside>
       </div>
+
+      {tours.length > 0 && (
+        <section className="wrap section-tight pt-0">
+          <h2 className="t-section mb-8">Look around in 360°</h2>
+          <div className="space-y-6">
+            {tours.map((tour) => <Panorama key={tour.id} tour={tour} className="h-[24rem] md:h-[34rem]" />)}
+          </div>
+        </section>
+      )}
 
       <section className="wrap pb-4">
         <h2 className="t-section mb-8">Where it is</h2>
@@ -160,23 +163,24 @@ function Details({ place }) {
           </>
         ) : (
           <p className="t-body max-w-[62ch] text-muted">
-            This site has not been mapped yet and we would rather not guess. Ask
-            for directions once you reach {place.cityOrWoreda}.
+            Not mapped yet. Ask for directions once you reach {place.cityOrWoreda}.
           </p>
         )}
       </section>
 
-      <section className="wrap section">
+      <Reviews slug={place.slug} />
+
+      <section className="wrap section-tight">
         {nearby.length > 0 && (
           <>
             <h2 className="t-section">Go here too</h2>
-            <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {nearby.map((d) => <DestinationCard key={d.slug} destination={d} description={false} />)}
+            <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {nearby.map((d) => <DestinationCard key={d.slug} destination={d} />)}
             </div>
           </>
         )}
         {related.length > 0 && (
-          <p className="mt-14 max-w-[80ch] leading-loose text-muted">
+          <p className="mt-10 max-w-[80ch] leading-loose text-muted">
             Also like this:{' '}
             {related.map((d, index) => (
               <span key={d.slug}>

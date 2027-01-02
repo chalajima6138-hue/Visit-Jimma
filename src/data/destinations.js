@@ -898,7 +898,7 @@ export const ALL_DESTINATIONS = [
     description:
       'Beyond its world-famous coffee groves, Gomma Woreda features seven major rivers feeding scenic cascades—most notably Kolombo, Doggajja, and Seemoo waterfalls—alongside Katta Bookiso Cave, the Three Gepha Mountains, and ancient stone-built heritage tied to the Kingdom of Gomma and Xabala Abba Ayyuuboo.',
     background:
-      'Cataloged by Gomma District Administration (gommaworeda.com) as key eco-tourism destinations, these sites currently require local GPS mapping and licensed field photography.',
+      'Cataloged by Gomma District Administration (gommaworeda.com) as key eco-tourism destinations, these sites still need to be mapped.',
     highlights: [
       'Kolombo, Doggajja & Seemoo Waterfalls',
       'Katta Bookiso Cave & Three Gepha Mountains',

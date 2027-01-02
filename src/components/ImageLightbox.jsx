@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
-import { getImageSource } from '../data/imageSources'
 
 const ICON_BUTTON =
   'inline-flex size-12 items-center justify-center rounded-full border border-white/50 text-white transition-colors hover:bg-white hover:text-ink'
@@ -25,7 +24,6 @@ function ImageLightbox({ items, activeIndex, onClose, onPrev, onNext }) {
   }, [open])
 
   if (!item) return null
-  const credit = getImageSource(item.src)
 
   return (
     <dialog
@@ -54,22 +52,7 @@ function ImageLightbox({ items, activeIndex, onClose, onPrev, onNext }) {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="t-item font-display">{item.title}</p>
-            <p className="mt-1 text-[0.9375rem] text-white/80">
-              {item.location}
-              {credit && (
-                <>
-                  {'. Photo: '}
-                  {credit.sourceUrl.startsWith('http') ? (
-                    <a href={credit.sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-white">
-                      {credit.attribution}
-                    </a>
-                  ) : (
-                    credit.attribution
-                  )}
-                  , {credit.license}
-                </>
-              )}
-            </p>
+            <p className="mt-1 text-[0.9375rem] text-white/80">{item.location}</p>
           </div>
           {items.length > 1 && (
             <div className="flex shrink-0 items-center gap-2">

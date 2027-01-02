@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import Basketry from './Basketry'
-import { SMALL_IMAGES } from '../data/imageSources'
+import { SMALL_IMAGES } from '../data/imageSizes'
 import { usePageTitle } from '../hooks/usePageTitle'
 
 function Breadcrumbs({ items }) {
@@ -53,18 +53,18 @@ function PageHero({ title, description, image, imageAlt = '', breadcrumbs = [], 
   }
 
   return (
-    <header className="pt-10 md:pt-14">
+    <header className="pt-8 md:pt-10">
       <div className="wrap">
         <Breadcrumbs items={breadcrumbs} />
         <div className="grid items-start gap-x-10 gap-y-7 lg:grid-cols-12">
           <h1 className={`${titleSize} lg:col-span-7`}>{title}</h1>
           <div className="lg:col-span-5 lg:pt-3">
-            <p className="t-lead max-w-[54ch] text-muted">{description}</p>
+            {description && <p className="t-lead max-w-[54ch] text-muted">{description}</p>}
             {actions && <div className="mt-6 flex flex-wrap gap-3">{actions}</div>}
           </div>
         </div>
         {(image || seed) && (
-          <div className={`photo mt-10 md:mt-14 ${image ? 'aspect-[4/3] md:aspect-[21/9]' : 'aspect-[2/1] md:aspect-[4/1]'}`} style={frame}>
+          <div className={`photo mt-8 md:mt-10 ${image ? 'aspect-[4/3] md:aspect-[5/2]' : 'aspect-[2/1] md:aspect-[5/1]'}`} style={frame}>
             {image ? <img src={image} alt={imageAlt} fetchPriority="high" style={style} /> : <Basketry seed={seed} />}
           </div>
         )}

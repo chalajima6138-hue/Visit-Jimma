@@ -1,0 +1,5 @@
+# Apache hosting: send page addresses to the app, leave real files and /api alone.
+RewriteEngine On
+RewriteRule ^api(/|$) - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.html [L]

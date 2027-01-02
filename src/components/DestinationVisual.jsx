@@ -1,6 +1,6 @@
 import Basketry from './Basketry'
 
-/** A place's photograph, or a basketry pattern when no licensed photo exists. */
+/** A place's photograph, or a basketry pattern while its photo is on the way. */
 function DestinationVisual({ image, alt, seed, className = '', ...props }) {
   if (!image) return <Basketry seed={seed} className={className} />
   return <img src={image} alt={alt} loading="lazy" decoding="async" className={className} {...props} />
