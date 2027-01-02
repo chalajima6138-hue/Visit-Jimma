@@ -124,14 +124,18 @@ function Details({ place }) {
               ))}
             </dl>
           </div>
-          <h2 className="mt-8 font-sans font-semibold">Sources</h2>
-          <ul className="mt-2 space-y-1.5">
-            {place.sourceReferences.map((source) => (
-              <li key={source.label}>
-                <a href={source.url} target="_blank" rel="noreferrer" className="text-muted underline underline-offset-4 hover:text-cherry">{source.label}</a>
-              </li>
-            ))}
-          </ul>
+          {place.sourceReferences.length > 0 && (
+            <>
+              <h2 className="mt-8 font-sans font-semibold">Sources</h2>
+              <ul className="mt-2 space-y-1.5">
+                {place.sourceReferences.map((source) => (
+                  <li key={source.label}>
+                    <a href={source.url} target="_blank" rel="noreferrer" className="text-muted underline underline-offset-4 hover:text-cherry">{source.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </aside>
       </div>
 

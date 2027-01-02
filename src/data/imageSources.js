@@ -274,6 +274,46 @@ export const IMAGE_SOURCES = {
     license: 'creator’s permission to be confirmed',
     accessedDate: '2027-01-01',
   },
+  '/images/monument-night.jpg': {
+    filename: 'monument-night.jpg',
+    destinationName: 'Monument at night',
+    sourceUrl: 'Homepage film',
+    attribution: 'Still from the homepage film',
+    license: 'creator’s permission to be confirmed',
+    accessedDate: '2027-01-01',
+  },
+  '/images/walkway-lights-night.jpg': {
+    filename: 'walkway-lights-night.jpg',
+    destinationName: 'Walkway and lamps',
+    sourceUrl: 'Homepage film',
+    attribution: 'Still from the homepage film',
+    license: 'creator’s permission to be confirmed',
+    accessedDate: '2027-01-01',
+  },
+  '/images/arcade-corner-night.jpg': {
+    filename: 'arcade-corner-night.jpg',
+    destinationName: 'Shops after dark',
+    sourceUrl: 'Homepage film',
+    attribution: 'Still from the homepage film',
+    license: 'creator’s permission to be confirmed',
+    accessedDate: '2027-01-01',
+  },
+  '/images/dedo-old-tree.jpg': {
+    filename: 'dedo-old-tree.jpg',
+    destinationName: 'Old tree in Dedo',
+    sourceUrl: 'https://www.inaturalist.org/observations/359810421',
+    attribution: 'Sadu (iNaturalist)',
+    license: 'CC BY 4.0',
+    accessedDate: '2027-01-01',
+  },
+  '/images/dedo-coffee-plant.jpg': {
+    filename: 'dedo-coffee-plant.jpg',
+    destinationName: 'Coffee plant in Dedo',
+    sourceUrl: 'https://www.inaturalist.org/observations/350610828',
+    attribution: 'Sadu (iNaturalist)',
+    license: 'CC BY 4.0',
+    accessedDate: '2027-01-01',
+  },
 }
 
 export function getImageSource(imagePath) {

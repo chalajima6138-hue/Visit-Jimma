@@ -94,7 +94,7 @@ export const JIMMA_AREAS = [
     ],
     coffeeAndAgriculture:
       'Wild forest and semi-forest Coffea arabica alongside beekeeping, forest honey, and highland livestock.',
-    relatedSlugs: ['belete-gera-forest', 'gera-natural-wonders'],
+    relatedSlugs: ['belete-gera-forest', 'wara-cave', 'fincadeda-waterfalls', 'amushe-waterfall', 'walla-mineral-water'],
     verificationNote: 'District & Belete-Gera range verified; individual cave/waterfall coordinates need local survey.',
   },
   {
@@ -126,7 +126,7 @@ export const JIMMA_AREAS = [
     seatOrCenter: 'Sheki (Dedo)',
     coordinates: null,
     coordinatePrecision: 'unmapped',
-    image: null,
+    image: '/images/dedo-old-tree.jpg',
     intro:
       'A dramatic highland woreda south of Jimma rising to Qooraa Mountain (3,058 m), featuring lakes, waterfalls, natural caves, and community forests.',
     knownAttractions: [
@@ -176,7 +176,7 @@ export const JIMMA_AREAS = [
     ],
     coffeeAndAgriculture:
       'Mixed lowland-to-midland farming, river valley agriculture, and regional coffee trade.',
-    relatedSlugs: ['sokoru-gibe-kecho'],
+    relatedSlugs: ['gibe-waterfall', 'kecho-mineral-spring'],
     verificationNote: 'Sokoru town coordinates verified; Gibe Waterfall and Kecho spring details need verification.',
   },
   {

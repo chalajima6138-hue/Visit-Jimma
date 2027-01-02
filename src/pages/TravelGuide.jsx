@@ -76,7 +76,8 @@ const EXAMPLE_JOURNEYS = [
       'Explore the Afromontane Belete-Gera rainforest reserve and inquire locally in Chira about visiting Wara Cave, Fincadeda Waterfalls, Amushe Waterfall, and Wallaa mineral waters.',
     links: [
       { label: 'Belete-Gera Forest', to: '/destinations/belete-gera-forest' },
-      { label: 'Gera Natural Wonders', to: '/destinations/gera-natural-wonders' },
+      { label: 'Wara Cave', to: '/destinations/wara-cave' },
+      { label: 'Fincadeda Waterfalls', to: '/destinations/fincadeda-waterfalls' },
     ],
   },
   {
