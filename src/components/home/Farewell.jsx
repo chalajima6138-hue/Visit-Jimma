@@ -11,7 +11,7 @@ function Farewell() {
           <h2 lang="om" className="t-page">Baga nagaan dhuftan</h2>
           <p className="t-lead mt-3">“Welcome” in Afaan Oromo</p>
         </div>
-        <Button variant="light" to="/book" className="self-start md:self-auto">Book a trip</Button>
+        <Button variant="light" to="/book" className="self-start md:self-auto">Book the trip</Button>
       </div>
     </section>
   )

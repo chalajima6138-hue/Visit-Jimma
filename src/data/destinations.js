@@ -467,7 +467,7 @@ export const ALL_DESTINATIONS = [
     scope: 'Jimma City',
     cityOrWoreda: 'Jimma City',
     location: 'Outskirts of Jimma City',
-    coordinates: [7.657, 36.882],
+    coordinates: [7.6627, 36.8713],
     coordinatePrecision: 'area',
     image: '/images/lake-boye.jpg',
     images: ['/images/lake-boye.jpg'],
@@ -612,7 +612,7 @@ export const ALL_DESTINATIONS = [
     },
     sourceReferences: [
       { label: 'Visit Ethiopia — Jimma Coffee', url: 'https://www.visitethiopia.et/space/jimma' },
-      { label: 'Gomma District Administration', url: 'https://gommaworeda.com/' },
+      { label: 'Wikipedia, Gomma', url: 'https://en.wikipedia.org/wiki/Gomma_(woreda)' },
     ],
     verificationStatus: 'Verified',
     featuredOnHome: true,
@@ -691,7 +691,6 @@ export const ALL_DESTINATIONS = [
     sourceReferences: [
       { label: 'BINCO, Jimma Zone Travel Guide', url: 'https://www.binco.eu/wp-content/uploads/2016/01/pf_JZTravelGuide.pdf' },
       { label: 'Oromia Tourism, Saka Waterfall', url: 'https://www.oromiatourism.gov.et/index.php/tour/natural-attractions/water-falls/awash-waterfall/saka-waterfall' },
-      { label: 'Dedo & Regional Jimma Tourism References', url: 'https://dedoworeda.com/' },
     ],
     verificationStatus: 'Partially verified',
     featuredOnHome: false,
@@ -859,7 +858,7 @@ export const ALL_DESTINATIONS = [
     shortDescription:
       'Renowned wild forest coffee conservation area in Gomma Woreda—celebrated in local oral history and botanical research on wild Coffea arabica.',
     description:
-      'According to Gomma District Administration (gommaworeda.com), nearly 48.3% of Gomma’s land is dedicated to coffee cultivation. Choche and Katta Muuduugaa Coocee sit at the cultural heart of this district, safeguarding heirloom forest coffee trees and semi-forest agroforestry traditions.',
+      'According to Gomma District Administration, nearly 48.3% of Gomma’s land is dedicated to coffee cultivation. Choche and Katta Muuduugaa Coocee sit at the cultural heart of this district, safeguarding heirloom forest coffee trees and semi-forest agroforestry traditions.',
     background:
       'Historically part of the Kingdom of Gomma (one of the Shanan Gibe states), Choche is closely linked to Ethiopia’s living forest-coffee conservation heritage and Agaro’s specialty coffee trade.',
     highlights: [
@@ -875,7 +874,7 @@ export const ALL_DESTINATIONS = [
       hoursStatus: 'Daytime cooperative visits.',
     },
     sourceReferences: [
-      { label: 'Gomma District Administration', url: 'https://gommaworeda.com/' },
+      { label: 'Wikipedia, Gomma', url: 'https://en.wikipedia.org/wiki/Gomma_(woreda)' },
       { label: 'Visit Oromia', url: 'https://www.visitoromia.org/' },
     ],
     verificationStatus: 'Verified',
@@ -900,7 +899,7 @@ export const ALL_DESTINATIONS = [
     description:
       'Beyond its world-famous coffee groves, Gomma Woreda features seven major rivers feeding scenic cascades—most notably Kolombo, Doggajja, and Seemoo waterfalls—alongside Katta Bookiso Cave, the Three Gepha Mountains, and ancient stone-built heritage tied to the Kingdom of Gomma and Xabala Abba Ayyuuboo.',
     background:
-      'Cataloged by Gomma District Administration (gommaworeda.com) as key eco-tourism destinations, these sites still need to be mapped.',
+      'Cataloged by Gomma District Administration as key eco-tourism destinations, these sites still need to be mapped.',
     highlights: [
       'Kolombo, Doggajja & Seemoo Waterfalls',
       'Katta Bookiso Cave & Three Gepha Mountains',
@@ -914,7 +913,119 @@ export const ALL_DESTINATIONS = [
       hoursStatus: 'Daylight guided visits.',
     },
     sourceReferences: [
-      { label: 'Gomma District Administration — Tourism', url: 'https://gommaworeda.com/' },
+      { label: 'Wikipedia, Gomma', url: 'https://en.wikipedia.org/wiki/Gomma_(woreda)' },
+    ],
+    verificationStatus: 'Partially verified',
+    featuredOnHome: false,
+  },
+  {
+    id: 'mount-maigudo',
+    slug: 'mount-maigudo',
+    name: 'Mount Maigudo',
+    category: 'Lakes and mountains',
+    categories: ['Lakes and mountains', 'Nature and waterfalls'],
+    scope: 'Jimma Zone',
+    cityOrWoreda: 'Omo Nada',
+    location: 'Omo Nada Woreda, southeast of Jimma',
+    coordinates: [7.4915, 37.2061],
+    coordinatePrecision: 'exact',
+    image: '/images/mount-maigudo-3d.jpg',
+    images: ['/images/mount-maigudo-3d.jpg'],
+    alt: '3D satellite view of Mount Maigudo and the ridges around it',
+    shortDescription: 'At 3,361 metres, the highest mountain in Jimma Zone.',
+    description:
+      'Mount Maigudo rises in Omo Nada, southeast of Jimma. It is also written Mai Gudo. Omo Nada’s other named peaks are Gudaje and Dasu Boreto.',
+    background:
+      'The summit stands about 1,590 metres above the lowest ground linking it to a higher mountain. That places it among Africa’s most prominent peaks.',
+    highlights: [
+      'The highest point in the zone, at 3,361 m',
+      'One of Africa’s most prominent peaks',
+      'A 3D landscape you can turn and tilt below',
+    ],
+    nearbyAttractions: ['qooraa-mountain', 'dungee-lake-dedo', 'gibe-waterfall'],
+    visitorInformation: {
+      bestSeason: 'October to April, the dry season.',
+      accessNote: 'The pin marks the summit. We have not found a marked trail, so arrange a local guide in Omo Nada.',
+      feeStatus: 'Needs local confirmation.',
+      hoursStatus: 'Daylight visits recommended.',
+    },
+    sourceReferences: [
+      { label: 'Wikipedia, Mount Maigudo', url: 'https://en.wikipedia.org/wiki/Mount_Maigudo' },
+      { label: 'Wikipedia, Omo Nada', url: 'https://en.wikipedia.org/wiki/Omo_Nada' },
+    ],
+    verificationStatus: 'Partially verified',
+    featuredOnHome: false,
+  },
+  {
+    id: 'qooraa-mountain',
+    slug: 'qooraa-mountain',
+    name: 'Qooraa Mountain',
+    category: 'Lakes and mountains',
+    categories: ['Lakes and mountains', 'Nature and waterfalls'],
+    scope: 'Jimma Zone',
+    cityOrWoreda: 'Dedo',
+    location: 'Dedo Woreda, south of Jimma',
+    coordinates: [7.4287, 36.762],
+    coordinatePrecision: 'area',
+    image: '/images/qooraa-mountain-3d.jpg',
+    images: ['/images/qooraa-mountain-3d.jpg'],
+    alt: '3D satellite view of the high ridges of Dedo',
+    shortDescription: 'The top of the Dedo highlands, at 3,058 metres.',
+    description:
+      'Qooraa, also written Kora, is the highest of Dedo’s named peaks. Gaara Muta, Walla and Guf are others in the same woreda.',
+    background:
+      'No published map marks the summit. Our pin is on the highest ground in Dedo on satellite height data, 3,050 metres, which matches the height given for Qooraa.',
+    highlights: [
+      'Dedo’s highest peak, at 3,058 m',
+      'Waterfalls and forest in the same woreda',
+      'A 3D landscape you can turn and tilt below',
+    ],
+    nearbyAttractions: ['dungee-lake-dedo', 'seka-waterfalls', 'mount-maigudo'],
+    visitorInformation: {
+      bestSeason: 'October to April, the dry season.',
+      accessNote: 'Ask in Dedo town for a guide and the way up.',
+      feeStatus: 'Needs local confirmation.',
+      hoursStatus: 'Daylight visits recommended.',
+    },
+    sourceReferences: [
+      { label: 'Wikipedia, Dedo', url: 'https://en.wikipedia.org/wiki/Dedo_(woreda)' },
+    ],
+    verificationStatus: 'Partially verified',
+    featuredOnHome: false,
+  },
+  {
+    id: 'jiren-mountain',
+    slug: 'jiren-mountain',
+    name: 'Jiren Mountain',
+    category: 'Lakes and mountains',
+    categories: ['Lakes and mountains', 'Nature and waterfalls'],
+    scope: 'Jimma City',
+    cityOrWoreda: 'Jimma City',
+    location: 'Jiren, on the northeast edge of Jimma City',
+    coordinates: [7.67967, 36.87325],
+    coordinatePrecision: 'exact',
+    image: '/images/jiren-mountain-3d.jpg',
+    images: ['/images/jiren-mountain-3d.jpg'],
+    alt: '3D satellite view of Jiren Mountain with Jimma City below it',
+    shortDescription: 'A half-day walk from the university hospital to a view over all of Jimma.',
+    description:
+      'Small paths climb from the university hospital to the top, which looks over Jimma and the country around it. You can still hear the city from up there.',
+    background:
+      'Satellite height data puts the top at about 2,050 metres, some 300 metres above the city. A guide by the Biodiversity Inventory for Conservation reports common duiker and long-crested eagle on the slopes.',
+    highlights: [
+      'Wide views over Jimma City',
+      'Common duiker and long-crested eagle',
+      'Close to Abba Jifar Palace',
+    ],
+    nearbyAttractions: ['abba-jifar-palace', 'lake-boye', 'jimma-university-campus'],
+    visitorInformation: {
+      bestSeason: 'October to April, when the paths are dry.',
+      accessNote: 'Take a bus to the university hospital, then follow the small paths uphill.',
+      feeStatus: 'Needs local confirmation.',
+      hoursStatus: 'Daylight visits recommended.',
+    },
+    sourceReferences: [
+      { label: 'BINCO, Jimma Zone travel guide', url: 'https://www.binco.eu/wp-content/uploads/2016/01/pf_JZTravelGuide.pdf' },
     ],
     verificationStatus: 'Partially verified',
     featuredOnHome: false,
@@ -922,7 +1033,7 @@ export const ALL_DESTINATIONS = [
   {
     id: 'dungee-lake-dedo',
     slug: 'dungee-lake-dedo',
-    name: 'Dungee Lake, Qooraa Mountain & Dedo Falls',
+    name: 'Dungee Lake & Dedo Falls',
     category: 'Lakes and mountains',
     categories: ['Lakes and mountains', 'Nature and waterfalls', 'Forests and wildlife'],
     scope: 'Jimma Zone',
@@ -938,14 +1049,14 @@ export const ALL_DESTINATIONS = [
     description:
       'Dedo District Administration highlights 11+ natural tourism sites across its dramatic southern highlands: tranquil Dungee Lake, towering Qooraa Mountain (3,058 meters above sea level), Sisimaa Keddoo and Barsiis forests, scenic waterfalls (Taaha’oo, Soollaa, Saaphoo), and the caves of Allaattii, Dawar, and Gurraachaa.',
     background:
-      'According to Dedo Woreda (dedoworeda.com), the optimal visiting season for the district’s waterfalls and lakes is October through April. Exact site GPS coordinates await field verification.',
+      'According to Dedo Woreda, the optimal visiting season for the district’s waterfalls and lakes is October through April. Exact site GPS coordinates await field verification.',
     highlights: [
       'Dungee Lake scenic highland water body',
       'Qooraa Mountain (3,058 m elevation)',
       "Taaha'oo, Soollaa & Saaphoo Waterfalls",
       'Allaattii, Dawar & Gurraachaa Caves',
     ],
-    nearbyAttractions: ['seka-waterfalls', 'lake-boye'],
+    nearbyAttractions: ['qooraa-mountain', 'seka-waterfalls', 'lake-boye'],
     visitorInformation: {
       bestSeason: 'October–April (recommended by Dedo Woreda Administration).',
       accessNote: 'Exact GPS coordinates for individual Dedo sites need local survey before publication.',
@@ -953,7 +1064,7 @@ export const ALL_DESTINATIONS = [
       hoursStatus: 'Daylight visits recommended.',
     },
     sourceReferences: [
-      { label: 'Dedo District Administration', url: 'https://dedoworeda.com/' },
+      { label: 'Wikipedia, Dedo', url: 'https://en.wikipedia.org/wiki/Dedo_(woreda)' },
     ],
     verificationStatus: 'Partially verified',
     featuredOnHome: false,

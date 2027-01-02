@@ -26,7 +26,7 @@ function AreasDirectory() {
       <PageHero
         title="Woredas and towns"
         description="A woreda is a district. Open one to see what it is known for."
-        breadcrumbs={[{ label: 'Places', to: '/destinations' }, { label: 'Woredas and towns' }]}
+        breadcrumbs={[{ label: 'Destinations', to: '/destinations' }, { label: 'Woredas and towns' }]}
       />
       <section className="wrap section-tight">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">

@@ -34,7 +34,7 @@ function JimmaZone() {
         description="Rainforest, waterfalls, caves and the hills where coffee grows wild."
         image="/images/jimma-coffee-farm.jpg"
         imageAlt="Ripe red cherries on a shaded coffee tree"
-        breadcrumbs={[{ label: 'Places', to: '/destinations' }, { label: 'Jimma Zone' }]}
+        breadcrumbs={[{ label: 'Destinations', to: '/destinations' }, { label: 'Jimma Zone' }]}
         actions={<Button to="/destinations/areas">Woredas and towns</Button>}
       />
 

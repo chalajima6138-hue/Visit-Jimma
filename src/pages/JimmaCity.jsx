@@ -33,7 +33,7 @@ function JimmaCity() {
         description="A royal and trading city that is rebuilding its streets."
         image="/images/corridor-street-day.jpg"
         imageAlt="White arcaded shops and ornate lamps along a street in Jimma"
-        breadcrumbs={[{ label: 'Places', to: '/destinations' }, { label: 'Jimma City' }]}
+        breadcrumbs={[{ label: 'Destinations', to: '/destinations' }, { label: 'Jimma City' }]}
         actions={
           <>
             <Button href="#city-map">See the city map</Button>

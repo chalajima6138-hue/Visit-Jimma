@@ -21,6 +21,11 @@ const GROUPS = [
     link: { label: 'All of Jimma Zone', to: '/jimma-zone' },
     places: [place('seka-waterfalls'), place('jimma-coffee-landscapes'), place('choche-coffee-heritage')],
   },
+  {
+    title: 'Mountains',
+    link: { label: 'All lakes and mountains', to: `/destinations?category=${encodeURIComponent('Lakes and mountains')}` },
+    places: [place('mount-maigudo'), place('qooraa-mountain'), place('jiren-mountain')],
+  },
 ]
 
 function PlaceGroups() {

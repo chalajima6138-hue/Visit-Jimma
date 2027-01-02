@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import Logo from './Logo'
-import { NAV_ITEMS } from '../data/navigation'
+import { CHECK_BOOKING, NAV_ITEMS } from '../data/navigation'
 
 const inGroup = (item, path) =>
   item.children.some(({ to }) => path === to || path.startsWith(`${to}/`))
@@ -46,7 +46,7 @@ function Navbar() {
 
   const solid = scrolled || menuOpen || !isHome
   const linkClass = (active) =>
-    `inline-flex min-h-11 items-center gap-1 px-3 font-medium decoration-2 underline-offset-8 hover:underline ${
+    `inline-flex min-h-11 items-center gap-1 whitespace-nowrap px-2 font-medium xl:px-3 decoration-2 underline-offset-8 hover:underline ${
       active ? `underline ${solid ? 'decoration-cherry' : 'decoration-white'}` : ''
     }`
 
@@ -90,8 +90,19 @@ function Navbar() {
                   </ul>
                 )}
               </div>
+            ) : item.button ? (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                viewTransition
+                className={`ml-2 inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-5 xl:ml-3 font-semibold transition-colors duration-200 ${
+                  solid ? 'bg-cherry text-white hover:bg-ink' : 'bg-white text-ink hover:bg-cherry hover:text-white'
+                }`}
+              >
+                {item.label}
+              </NavLink>
             ) : (
-              <NavLink key={item.to} to={item.to} viewTransition className={({ isActive }) => linkClass(isActive)}>
+              <NavLink key={item.to} to={item.to} end={item.to === '/'} viewTransition className={({ isActive }) => linkClass(isActive)}>
                 {item.label}
               </NavLink>
             ),
@@ -113,7 +124,7 @@ function Navbar() {
       {menuOpen && (
         <nav id="mobile-menu" aria-label="Main" className="h-[calc(100svh-4.5rem)] overflow-y-auto bg-white lg:hidden">
           <ul className="wrap grid gap-6 py-6 sm:grid-cols-2">
-            {NAV_ITEMS.map((item) => (
+            {[...NAV_ITEMS, CHECK_BOOKING].map((item) => (
               <li key={item.label} className="border-t border-line pt-4">
                 {item.children ? (
                   <>
@@ -129,7 +140,7 @@ function Navbar() {
                     </ul>
                   </>
                 ) : (
-                  <NavLink to={item.to} viewTransition onClick={() => setOpenAt(null)} className="block font-display text-2xl aria-[current=page]:text-cherry">
+                  <NavLink to={item.to} end={item.to === '/'} viewTransition onClick={() => setOpenAt(null)} className="block font-display text-2xl aria-[current=page]:text-cherry">
                     {item.label}
                   </NavLink>
                 )}

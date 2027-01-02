@@ -107,7 +107,7 @@ function TravelGuide() {
 
       <section id="trips" className="bg-mist">
         <div className="wrap section">
-          <SectionHead title="Six trips to try" action={<Button to="/book">Book a trip</Button>} />
+          <SectionHead title="Six trips to try" action={<Button to="/book">Book the trip</Button>} />
           <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {EXAMPLE_JOURNEYS.map((trip) => (
               <article key={trip.title}>

@@ -1,35 +1,29 @@
+/** Main menu, in order. `button` marks the one item drawn as a button. */
 export const NAV_ITEMS = [
+  { label: 'Home', to: '/' },
+  { label: 'About', to: '/about' },
   {
-    label: 'Places',
+    label: 'Destinations',
     children: [
-      { label: 'All places', to: '/destinations' },
+      { label: 'All destinations', to: '/destinations' },
       { label: 'Jimma City', to: '/jimma-city' },
       { label: 'Jimma Zone', to: '/jimma-zone' },
       { label: 'Woredas and towns', to: '/destinations/areas' },
-    ],
-  },
-  {
-    label: 'Things to do',
-    children: [
-      { label: 'Experiences', to: '/experiences' },
+      { label: 'Things to do', to: '/experiences' },
       { label: 'Culture', to: '/culture' },
     ],
   },
   {
-    label: 'Photos and 360°',
+    label: 'Digital resources',
     children: [
-      { label: 'Gallery', to: '/gallery' },
-      { label: '360° views', to: '/360-views' },
+      { label: '360° and 3D views', to: '/digital-resources' },
+      { label: 'Photo gallery', to: '/gallery' },
     ],
   },
-  {
-    label: 'Plan a visit',
-    children: [
-      { label: 'Travel guide', to: '/travel-guide' },
-      { label: 'Book a trip', to: '/book' },
-      { label: 'Check a booking', to: '/my-booking' },
-    ],
-  },
-  { label: 'About', to: '/about' },
+  { label: 'Travel guide', to: '/travel-guide' },
   { label: 'Contact', to: '/contact' },
+  { label: 'Book the trip', to: '/book', button: true },
 ]
+
+/** Shown in the phone menu and the footer, where there is room. */
+export const CHECK_BOOKING = { label: 'Check a booking', to: '/my-booking' }

@@ -9,9 +9,9 @@ function Tours() {
   return (
     <section className="wrap section pt-0">
       <SectionHead
-        title="Look around in 360°"
-        text="Choose a picture to stand inside the place."
-        action={tours.length > 3 && <Button variant="outline" to="/360-views">All 360° views</Button>}
+        title="See it in 360° and 3D"
+        text="Choose a picture to step inside."
+        action={tours.length > 3 && <Button variant="outline" to="/digital-resources">All views</Button>}
       />
       <TourGrid tours={tours.slice(0, 3)} />
     </section>
