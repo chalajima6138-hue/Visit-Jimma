@@ -110,7 +110,7 @@ export const ALL_EXPERIENCES = [
     alt: 'Brown water pouring over a wide rock face beneath green plants',
     description:
       'Venture beyond the city toward cascades in Seka Chekorsa, Kolombo and Doggajja in Gomma, Dedo’s highland falls, and Sokoru’s Gibe Waterfall.',
-    relatedSlugs: ['seka-waterfalls', 'gomma-waterfalls-caves', 'dungee-lake-dedo', 'sokoru-gibe-kecho'],
+    relatedSlugs: ['seka-waterfalls', 'gomma-waterfalls-caves', 'dungee-lake-dedo', 'gibe-waterfall'],
   },
   {
     id: 'forest-experiences',
@@ -120,7 +120,7 @@ export const ALL_EXPERIENCES = [
     alt: 'A brown, rain-swollen waterfall seen through leafy branches',
     description:
       'Explore parts of the Belete-Gera Forest Priority Area—home to towering indigenous trees, wild coffee understory, woodland birds, and forest honey.',
-    relatedSlugs: ['belete-gera-forest', 'gera-natural-wonders'],
+    relatedSlugs: ['belete-gera-forest', 'wara-cave', 'fincadeda-waterfalls'],
   },
   {
     id: 'oromo-cultural-experiences',

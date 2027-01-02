@@ -19,6 +19,7 @@ const MODERN = pick(
   'jimma-creative-hub',
   'jimma-city-corridor',
   'coffee-cup-plaza',
+  'tulip-plaza',
   'tsehay-abebe-shenen-gibe-square',
 )
 const COFFEE = pick('coffee-pot-monument', 'coffee-cup-plaza', 'galma-shanan-gibe')
@@ -59,8 +60,7 @@ function JimmaCity() {
               <h2 className="t-section">The new city</h2>
               <p className="t-lead mt-5 max-w-[44ch] text-muted">
                 Wider pavements, a restored riverside and a 20-hectare cultural
-                centre have opened in the last few years. We don’t use old
-                photographs to show new places, so most of these have none yet.
+                centre have opened in the last few years.
               </p>
             </div>
           </div>
