@@ -36,7 +36,7 @@ function Contact() {
         <div className="self-start rounded-[10px] bg-mist p-7 lg:col-span-4 lg:col-start-9">
           <h2 className="t-item">Planning a trip?</h2>
           <p className="mt-2 leading-relaxed text-muted">Choose your places and dates, and we will reply with help.</p>
-          <Button variant="outline" to="/plan-a-trip" className="mt-5">Request a trip</Button>
+          <Button variant="outline" to="/book" className="mt-5">Book a trip</Button>
         </div>
       </section>
     </>

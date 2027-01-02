@@ -1,13 +1,6 @@
 import PageHero from '../components/PageHero'
 import Button from '../components/Button'
-
-const KINGDOMS = [
-  ['Jimma', 'Ruled from Jiren, home of King Abba Jifar II'],
-  ['Gomma', 'Coffee highlands around today’s Agaro'],
-  ['Gera', 'On the edge of the Belete-Gera forest'],
-  ['Limmu-Ennarea', 'In the north, known for trade and coffee'],
-  ['Gumma', 'In the west, near today’s Gumay Woreda'],
-]
+import KingdomList from '../components/KingdomList'
 
 const TRADITIONS = [
   ['Respect and welcome', 'Safuu, or mutual respect, guides how people treat neighbours and guests.'],
@@ -43,14 +36,7 @@ function Culture() {
             <Button variant="outline" to="/destinations/galma-shanan-gibe">Galma Shanan Gibe</Button>
           </div>
         </div>
-        <dl className="lg:col-span-7">
-          {KINGDOMS.map(([name, note]) => (
-            <div key={name} className="grid gap-x-8 gap-y-1 border-b border-line py-4 first:border-t sm:grid-cols-2 sm:items-baseline">
-              <dt className="font-display text-[clamp(1.5rem,2.2vw,2rem)] leading-tight">{name}</dt>
-              <dd className="leading-relaxed text-muted">{note}</dd>
-            </div>
-          ))}
-        </dl>
+        <KingdomList className="lg:col-span-7" />
       </section>
 
       <section className="wrap grid gap-x-10 gap-y-10 md:grid-cols-12">

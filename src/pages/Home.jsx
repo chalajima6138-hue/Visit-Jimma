@@ -1,6 +1,8 @@
 import Hero from '../components/home/Hero'
 import PlaceTypes from '../components/home/PlaceTypes'
 import PlaceGroups from '../components/home/PlaceGroups'
+import Kingdoms from '../components/home/Kingdoms'
+import NewHall from '../components/home/NewHall'
 import CoffeeBand from '../components/home/CoffeeBand'
 import ExperienceIndex from '../components/home/ExperienceIndex'
 import Tours from '../components/home/Tours'
@@ -16,11 +18,13 @@ function Home() {
     <>
       <Hero />
       <PlaceTypes />
-      <PlaceGroups />
-      <CoffeeBand />
-      <ExperienceIndex />
-      <PhotoRibbon />
       <Tours />
+      <PlaceGroups />
+      <Kingdoms />
+      <NewHall />
+      <ExperienceIndex />
+      <CoffeeBand />
+      <PhotoRibbon />
       <PlanVisit />
       <Farewell />
     </>

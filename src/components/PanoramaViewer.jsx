@@ -18,9 +18,6 @@ function PanoramaViewer({ tour }) {
         panorama: tour.src,
         navbar: ['zoom', 'move', 'fullscreen'],
         defaultZoomLvl: 20,
-        // Leaves the wheel and one-finger swipe to the page.
-        mousewheelCtrlKey: true,
-        touchmoveTwoFingers: true,
       })
       viewer.addEventListener('panorama-error', () => setFailed(true))
     })

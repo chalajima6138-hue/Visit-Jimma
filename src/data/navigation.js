@@ -26,7 +26,8 @@ export const NAV_ITEMS = [
     label: 'Plan a visit',
     children: [
       { label: 'Travel guide', to: '/travel-guide' },
-      { label: 'Request a trip', to: '/plan-a-trip' },
+      { label: 'Book a trip', to: '/book' },
+      { label: 'Check a booking', to: '/my-booking' },
     ],
   },
   { label: 'About', to: '/about' },

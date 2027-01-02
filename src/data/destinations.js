@@ -118,18 +118,19 @@ export const ALL_DESTINATIONS = [
     coordinatePrecision: 'area',
     image: null,
     images: [],
+    photoLink: { label: 'See the official photos at the Ethiopian News Agency', url: 'https://www.ena.et/web/eng/w/eng_10036570' },
     alt: 'Galma Shanan Gibe Cultural Centre in Jimma City',
     shortDescription:
-      'A landmark 20-hectare cultural, conference, and hospitality complex inaugurated in December 2026 featuring a 3,000+ seat auditorium and five traditional coffee houses.',
+      'A new cultural and conference centre with a hall for more than 3,000 people, opened on 5 December 2026.',
     description:
-      'Inaugurated in December 2026, Galma Shanan Gibe (Shanan Gibe Cultural Centre) represents a transformative addition to modern Jimma City. Spanning roughly 20 hectares of landscaped grounds, the complex hosts a 3,000+ seat auditorium, modern conference halls, reception spaces, and five traditional coffee houses celebrating the historic five Gibe monarchies (Shanan Gibe).',
+      'Prime Minister Abiy Ahmed opened Galma Shanan Gibe on 5 December 2026. The 20-hectare grounds hold a hall for more than 3,000 people, conference rooms, places to stay, and five coffee houses, one for each of the old Gibe kingdoms.',
     background:
       'Named after the five historical Oromo Gibe states—Jimma, Gomma, Gera, Limmu-Ennarea, and Gumma—the center positions Jimma as a major cultural, artistic, and conference destination in southwestern Ethiopia. People in Jimma also mention a Shanan Gibe museum. We have not found a published source for it, so ask at the centre whether it is open.',
     highlights: [
-      '3,000+ seat auditorium and conference facilities',
-      'Five traditional coffee houses honoring the Shanan Gibe monarchies',
-      '20-hectare landscaped green cultural grounds',
-      'Inaugurated in December 2026',
+      'Hall for more than 3,000 people, and conference rooms',
+      'Five coffee houses, one for each Gibe kingdom',
+      'Gardens across the 20-hectare grounds',
+      'Opened on 5 December 2026',
     ],
     nearbyAttractions: ['coffee-pot-monument', 'awetu-riverside-park', 'jimma-museum'],
     visitorInformation: {
@@ -139,8 +140,9 @@ export const ALL_DESTINATIONS = [
       hoursStatus: 'Public visiting hours need local confirmation.',
     },
     sourceReferences: [
-      { label: 'Ethiopian Broadcasting Corporation (EBC)', url: 'https://www.ebc.et/' },
-      { label: 'MFA Ethiopia Blog', url: 'https://mfaethiopia.blog/' },
+      { label: 'Ethiopian News Agency', url: 'https://www.ena.et/web/eng/w/eng_10036570' },
+      { label: 'Office of the Prime Minister of Ethiopia', url: 'https://pmo.gov.et/news/detail/9ffb6a56-f664-4db8-ac12-302451b3c429' },
+      { label: 'Fana Media Corporation', url: 'https://www.fanamc.com/english/pm-abiy-inaugurates-major-cultural-and-conference-complex-in-jimma-oromia-region/' },
     ],
     verificationStatus: 'Verified',
     featuredOnHome: false,

@@ -1,11 +1,18 @@
 <?php
 declare(strict_types=1);
 
-/** Shared helpers for the Visit Jimma backend: storage, database and limits. */
+/** Shared helpers for the Visit Jimma backend: storage, MongoDB and limits. */
+
+use MongoDB\BSON\{Binary, ObjectId, UTCDateTime};
+use MongoDB\Driver\{BulkWrite, Command, Manager, Query};
 
 ini_set('display_errors', '0');
 date_default_timezone_set('UTC');
 
+const TYPE_MAP = ['root' => 'array', 'document' => 'array', 'array' => 'array'];
+const CHUNK = 8 * 1024 * 1024; // MongoDB keeps at most 16 MB in one document
+
+/** Holds the settings file and copies of the 360° pictures. */
 function storage_dir(): string
 {
     return getenv('VISIT_JIMMA_STORAGE') ?: __DIR__ . '/storage';
@@ -15,57 +22,129 @@ function storage_dir(): string
 function config(): ?array
 {
     $file = storage_dir() . '/config.php';
-    return is_file($file) ? require $file : null;
+    $config = is_file($file) ? require $file : null;
+    return isset($config['mongodb']) ? $config : null;
 }
 
-function db(): PDO
+/** The driver puts the whole address, password included, in its message. Never let that reach a log. */
+function connect(string $address): Manager
+{
+    try {
+        return new Manager($address, ['serverSelectionTimeoutMS' => 5000, 'serverSelectionTryOnce' => false]);
+    } catch (MongoDB\Driver\Exception\InvalidArgumentException) {
+        throw new RuntimeException('The MongoDB address is not valid.');
+    }
+}
+
+function db(): Manager
 {
     static $db = null;
-    if ($db) return $db;
-
-    $db = new PDO('sqlite:' . storage_dir() . '/site.sqlite', null, null, [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-    ]);
-    $db->exec('PRAGMA busy_timeout = 4000');
-    $db->exec('
-        CREATE TABLE IF NOT EXISTS messages (
-            id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT NOT NULL,
-            subject TEXT NOT NULL, message TEXT NOT NULL,
-            done INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL);
-        CREATE TABLE IF NOT EXISTS trips (
-            id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT NOT NULL,
-            arrival TEXT NOT NULL, days INTEGER NOT NULL, people INTEGER NOT NULL,
-            places TEXT NOT NULL, notes TEXT NOT NULL,
-            done INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL);
-        CREATE TABLE IF NOT EXISTS reviews (
-            id INTEGER PRIMARY KEY AUTOINCREMENT, place TEXT NOT NULL, name TEXT NOT NULL,
-            rating INTEGER NOT NULL, comment TEXT NOT NULL,
-            approved INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL);
-        CREATE TABLE IF NOT EXISTS tours (
-            id INTEGER PRIMARY KEY AUTOINCREMENT, place TEXT NOT NULL, title TEXT NOT NULL,
-            file TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL);
-        CREATE TABLE IF NOT EXISTS hits (kind TEXT NOT NULL, visitor TEXT NOT NULL, at INTEGER NOT NULL);
-        CREATE INDEX IF NOT EXISTS hits_lookup ON hits (kind, visitor, at);
-    ');
-    return $db;
+    return $db ??= connect(getenv('MONGODB_URI') ?: config()['mongodb']);
 }
 
-function query(string $sql, array $values = []): PDOStatement
+function db_name(): string
 {
-    $statement = db()->prepare($sql);
-    $statement->execute($values);
-    return $statement;
+    return getenv('MONGODB_DB') ?: 'visit_jimma';
 }
 
-function insert(string $table, array $row): void
+function command(array $command): array
 {
-    $row['created_at'] = gmdate('Y-m-d H:i:s');
-    $columns = array_keys($row);
-    query(
-        "INSERT INTO $table (" . implode(', ', $columns) . ') VALUES (:' . implode(', :', $columns) . ')',
-        $row,
-    );
+    $cursor = db()->executeCommand(db_name(), new Command($command));
+    $cursor->setTypeMap(TYPE_MAP);
+    return $cursor->toArray();
+}
+
+function find(string $collection, array $filter = [], array $options = []): array
+{
+    $cursor = db()->executeQuery(db_name() . '.' . $collection, new Query($filter, $options));
+    $cursor->setTypeMap(TYPE_MAP);
+    return $cursor->toArray();
+}
+
+function find_one(string $collection, array $filter): ?array
+{
+    return find($collection, $filter, ['limit' => 1])[0] ?? null;
+}
+
+function total(string $collection, array $filter): int
+{
+    return (int) command(['count' => $collection, 'query' => (object) $filter])[0]['n'];
+}
+
+function write(string $collection, callable $fill): void
+{
+    $bulk = new BulkWrite();
+    $fill($bulk);
+    db()->executeBulkWrite(db_name() . '.' . $collection, $bulk);
+}
+
+function insert(string $collection, array $row): void
+{
+    write($collection, fn($bulk) => $bulk->insert($row + ['created_at' => new UTCDateTime()]));
+}
+
+function update(string $collection, ObjectId $id, array $change): void
+{
+    write($collection, fn($bulk) => $bulk->update(['_id' => $id], $change));
+}
+
+function remove(string $collection, array $filter): void
+{
+    write($collection, fn($bulk) => $bulk->delete($filter));
+}
+
+/** An id from a form, or null when it is not one. */
+function object_id(mixed $value): ?ObjectId
+{
+    return is_string($value) && preg_match('~^[a-f0-9]{24}$~', $value) ? new ObjectId($value) : null;
+}
+
+function create_indexes(): void
+{
+    $indexes = [
+        'bookings' => ['key' => ['code' => 1], 'name' => 'code', 'unique' => true],
+        'reviews' => ['key' => ['place' => 1, 'approved' => 1], 'name' => 'place'],
+        'tours' => ['key' => ['file' => 1], 'name' => 'file', 'unique' => true],
+        'files' => ['key' => ['file' => 1, 'part' => 1], 'name' => 'part', 'unique' => true],
+        // MongoDB removes these by itself after a day.
+        'hits' => ['key' => ['at' => 1], 'name' => 'expire', 'expireAfterSeconds' => 86400],
+    ];
+    foreach ($indexes as $collection => $index) command(['createIndexes' => $collection, 'indexes' => [$index]]);
+}
+
+/** Pictures live in the database, so they are safe on hosts that empty their disk. */
+function save_file(string $name, string $path): void
+{
+    $source = fopen($path, 'rb');
+    try {
+        for ($part = 0; ($bytes = (string) stream_get_contents($source, CHUNK)) !== ''; $part++) {
+            insert('files', ['file' => $name, 'part' => $part, 'bytes' => new Binary($bytes, Binary::TYPE_GENERIC)]);
+        }
+    } catch (Throwable $error) {
+        remove('files', ['file' => $name]);
+        throw $error;
+    } finally {
+        fclose($source);
+    }
+}
+
+/** Path of a copy on this server, fetched from the database the first time. */
+function local_file(string $name): ?string
+{
+    $dir = storage_dir() . '/360';
+    if (is_file("$dir/$name")) return "$dir/$name";
+    if (!is_dir($dir)) mkdir($dir, 0775, true);
+
+    // Written under another name first, so nobody is ever sent half a picture.
+    $draft = tempnam($dir, 'new');
+    $target = fopen($draft, 'wb');
+    for ($part = 0; $chunk = find_one('files', ['file' => $name, 'part' => $part]); $part++) {
+        fwrite($target, $chunk['bytes']->getData());
+    }
+    fclose($target);
+    if ($part > 0 && rename($draft, "$dir/$name")) return "$dir/$name";
+    unlink($draft);
+    return null;
 }
 
 /** slug => name of every place, exported from src/data/destinations.js. */
@@ -83,14 +162,11 @@ function visitor_key(): string
 
 function hit_count(string $kind, int $seconds): int
 {
-    return (int) query(
-        'SELECT COUNT(*) FROM hits WHERE kind = ? AND visitor = ? AND at > ?',
-        [$kind, visitor_key(), time() - $seconds],
-    )->fetchColumn();
+    $since = new UTCDateTime((time() - $seconds) * 1000);
+    return total('hits', ['kind' => $kind, 'visitor' => visitor_key(), 'at' => ['$gt' => $since]]);
 }
 
 function add_hit(string $kind): void
 {
-    query('DELETE FROM hits WHERE at < ?', [time() - 86400]);
-    query('INSERT INTO hits (kind, visitor, at) VALUES (?, ?, ?)', [$kind, visitor_key(), time()]);
+    write('hits', fn($bulk) => $bulk->insert(['kind' => $kind, 'visitor' => visitor_key(), 'at' => new UTCDateTime()]));
 }

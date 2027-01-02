@@ -35,7 +35,7 @@ export function FormEnd({ form, label, note }) {
       />
       <Button type="submit" aria-disabled={sending}>{sending ? 'Sending' : label}</Button>
       <p role="alert" className="mt-3 font-medium text-cherry empty:hidden">{form.status === 'failed' ? form.problem : ''}</p>
-      <p className="mt-3 max-w-[56ch] text-[0.9375rem] text-muted">{note}</p>
+      {note && <p className="mt-3 max-w-[56ch] text-[0.9375rem] text-muted">{note}</p>}
     </div>
   )
 }
