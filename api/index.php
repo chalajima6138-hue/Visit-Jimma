@@ -7,6 +7,7 @@ require __DIR__ . '/lib.php';
 
 const MAX_BODY = 20000;
 const POSTS_PER_HOUR = 6;
+const WRONG_LOOKUPS = 10;
 
 header('X-Content-Type-Options: nosniff');
 
@@ -67,32 +68,31 @@ function person_rules(string $name, string $email): array
     ];
 }
 
-function save(string $table, array $row): never
+function save(string $collection, array $row, array $reply = []): never
 {
     if (hit_count('post', 3600) >= POSTS_PER_HOUR) {
         respond(429, ['error' => 'You have sent several forms already. Try again in an hour.']);
     }
-    insert($table, $row);
+    insert($collection, $row);
     add_hit('post');
-    respond(201, ['ok' => true]);
+    respond(201, ['ok' => true] + $reply);
 }
 
 function list_tours(): never
 {
-    $tours = [];
-    foreach (query('SELECT id, place, title, file FROM tours ORDER BY place, id') as $tour) {
-        $tours[] = ['id' => $tour['id'], 'place' => $tour['place'], 'title' => $tour['title'], 'src' => '/api/360/' . $tour['file']];
-    }
+    $tours = array_map(
+        fn($tour) => ['id' => (string) $tour['_id'], 'place' => $tour['place'], 'title' => $tour['title'], 'src' => '/api/360/' . $tour['file']],
+        find('tours', [], ['sort' => ['place' => 1, '_id' => 1]]),
+    );
     respond(200, ['tours' => $tours]);
 }
 
 function send_tour_file(string $name): never
 {
-    $known = query('SELECT file FROM tours WHERE file = ?', [$name])->fetchColumn();
-    $path = storage_dir() . '/360/' . $known;
-    if (!$known || !is_file($path)) respond(404, ['error' => 'Not found.']);
+    $path = find_one('tours', ['file' => $name]) ? local_file($name) : null;
+    if (!$path) respond(404, ['error' => 'Not found.']);
     $types = ['jpg' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp'];
-    header('Content-Type: ' . $types[pathinfo($known, PATHINFO_EXTENSION)]);
+    header('Content-Type: ' . $types[pathinfo($name, PATHINFO_EXTENSION)]);
     header('Content-Length: ' . filesize($path));
     header('Cache-Control: public, max-age=31536000, immutable');
     readfile($path);
@@ -102,15 +102,22 @@ function send_tour_file(string $name): never
 function list_reviews(): never
 {
     $place = is_string($_GET['place'] ?? null) ? $_GET['place'] : '';
-    $summary = query('SELECT COUNT(*) AS count, AVG(rating) AS average FROM reviews WHERE approved = 1 AND place = ?', [$place])->fetch();
+    $shown = ['place' => $place, 'approved' => true];
+    $summary = command([
+        'aggregate' => 'reviews',
+        'pipeline' => [['$match' => $shown], ['$group' => ['_id' => null, 'count' => ['$sum' => 1], 'average' => ['$avg' => '$rating']]]],
+        'cursor' => new stdClass(),
+    ])[0] ?? null;
     respond(200, [
-        'count' => (int) $summary['count'],
-        'average' => $summary['average'] === null ? null : round((float) $summary['average'], 1),
-        'reviews' => query(
-            'SELECT id, name, rating, comment, substr(created_at, 1, 10) AS date FROM reviews
-             WHERE approved = 1 AND place = ? ORDER BY id DESC LIMIT 30',
-            [$place],
-        )->fetchAll(),
+        'count' => $summary['count'] ?? 0,
+        'average' => $summary ? round($summary['average'], 1) : null,
+        'reviews' => array_map(fn($review) => [
+            'id' => (string) $review['_id'],
+            'name' => $review['name'],
+            'rating' => $review['rating'],
+            'comment' => $review['comment'],
+            'date' => $review['created_at']->toDateTime()->format('Y-m-d'),
+        ], find('reviews', $shown, ['sort' => ['_id' => -1], 'limit' => 30])),
     ]);
 }
 
@@ -123,14 +130,24 @@ function add_message(): never
         ['subject', between($row['subject'], 3, 150), 'Enter a subject of 3 to 150 characters.'],
         ['message', between($row['message'], 10, 4000), 'Write a message of 10 to 4,000 characters.'],
     ]);
-    save('messages', $row);
+    save('messages', $row + ['done' => false]);
 }
 
-function add_trip(): never
+/** Easy to read aloud: no 0, O, 1, I or L. */
+function booking_code(): string
+{
+    $letters = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    $code = '';
+    for ($i = 0; $i < 8; $i++) $code .= $letters[random_int(0, strlen($letters) - 1)];
+    return "JM-$code";
+}
+
+function add_booking(): never
 {
     $data = body();
     $name = text($data, 'name');
     $email = text($data, 'email');
+    $phone = text($data, 'phone');
     $notes = text($data, 'notes');
     $arrival = text($data, 'arrival');
     $date = DateTimeImmutable::createFromFormat('!Y-m-d', $arrival);
@@ -145,9 +162,40 @@ function add_trip(): never
         ['days', $days >= 1 && $days <= 60, 'Enter 1 to 60 days.'],
         ['people', $people >= 1 && $people <= 100, 'Enter 1 to 100 people.'],
         ...person_rules($name, $email),
+        ['phone', $phone === '' || preg_match('~^\+?[0-9 ()./-]{6,30}$~', $phone), 'Enter a phone number, like +251 91 234 5678.'],
         ['notes', between($notes, 0, 2000), 'Keep your notes under 2,000 characters.'],
     ]);
-    save('trips', compact('name', 'email', 'arrival', 'days', 'people', 'notes') + ['places' => implode(',', $chosen)]);
+    $code = booking_code();
+    save(
+        'bookings',
+        compact('code', 'name', 'email', 'phone', 'arrival', 'days', 'people', 'notes')
+            + ['places' => $chosen, 'status' => 'waiting', 'reply' => ''],
+        ['code' => $code],
+    );
+}
+
+/** Shows a booking to someone who knows both its number and the email it was made with. */
+function find_booking(): never
+{
+    $data = body();
+    $code = preg_replace('~[^A-Z0-9]~', '', strtoupper(text($data, 'code')));
+    $email = text($data, 'email');
+    check([
+        ['code', preg_match('~^(JM)?[A-Z0-9]{8}$~', $code), 'Enter the number you were given, like JM-ABCD2345.'],
+        ['email', $email !== '', 'Enter the email you booked with.'],
+    ]);
+    if (hit_count('lookup', 900) >= WRONG_LOOKUPS) {
+        respond(429, ['error' => 'Too many tries. Wait 15 minutes and try again.']);
+    }
+    $booking = find_one('bookings', ['code' => 'JM-' . substr($code, -8)]);
+    if (!$booking || mb_strtolower($booking['email']) !== mb_strtolower($email)) {
+        add_hit('lookup');
+        check([['code', false, 'We found no booking with this number and email.']]);
+    }
+    respond(200, ['booking' => array_intersect_key(
+        $booking,
+        array_flip(['code', 'places', 'arrival', 'days', 'people', 'status', 'reply']),
+    )]);
 }
 
 function add_review(): never
@@ -160,7 +208,7 @@ function add_review(): never
         ['name', between($row['name'], 2, 80), 'Enter your name, up to 80 characters.'],
         ['comment', between($row['comment'], 10, 1500), 'Write 10 to 1,500 characters.'],
     ]);
-    save('reviews', $row);
+    save('reviews', $row + ['approved' => false]);
 }
 
 try {
@@ -174,7 +222,8 @@ try {
         'GET /tours' => list_tours(),
         'GET /reviews' => list_reviews(),
         'POST /messages' => add_message(),
-        'POST /trips' => add_trip(),
+        'POST /bookings' => add_booking(),
+        'POST /bookings/find' => find_booking(),
         'POST /reviews' => add_review(),
         default => respond(404, ['error' => 'Not found.']),
     };

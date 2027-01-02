@@ -10,6 +10,7 @@ export function useApiForm(path, empty, fixed) {
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle') // idle, sending, sent, failed
   const [problem, setProblem] = useState('')
+  const [result, setResult] = useState(null)
   const formRef = useRef(null)
 
   useEffect(() => {
@@ -23,7 +24,7 @@ export function useApiForm(path, empty, fixed) {
     if (status === 'sending') return
     setStatus('sending')
     try {
-      await api(path, { ...values, ...fixed })
+      setResult(await api(path, { ...values, ...fixed }))
       setErrors({})
       setValues(empty)
       setStatus('sent')
@@ -39,6 +40,7 @@ export function useApiForm(path, empty, fixed) {
     errors,
     status,
     problem,
+    result,
     set,
     reset: () => setStatus('idle'),
     formProps: { ref: formRef, onSubmit: submit, noValidate: true },

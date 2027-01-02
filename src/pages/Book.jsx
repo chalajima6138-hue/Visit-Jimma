@@ -1,17 +1,17 @@
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import { Field, FieldError, FormEnd, FormSent } from '../components/Form'
 import { useApiForm } from '../hooks/useApiForm'
 import { ALL_DESTINATIONS } from '../data/destinations'
 
-const EMPTY = { places: [], arrival: '', days: '3', people: '2', name: '', email: '', notes: '' }
+const EMPTY = { places: [], arrival: '', days: '3', people: '2', name: '', email: '', phone: '', notes: '' }
 const GROUPS = ['Jimma City', 'Jimma Zone'].map((scope) => [scope, ALL_DESTINATIONS.filter((d) => d.scope === scope)])
 const LEGEND = 't-item font-display'
 
-function PlanTrip() {
+function Book() {
   const [params] = useSearchParams()
   const asked = ALL_DESTINATIONS.find((d) => d.slug === params.get('place'))
-  const form = useApiForm('/trips', { ...EMPTY, places: asked ? [asked.slug] : [] })
+  const form = useApiForm('/bookings', { ...EMPTY, places: asked ? [asked.slug] : [] })
   const { places } = form.values
 
   const toggle = (slug) =>
@@ -20,14 +20,15 @@ function PlanTrip() {
   return (
     <>
       <PageHero
-        title="Request a trip"
-        description="Tell us where and when. We will write back by email."
-        breadcrumbs={[{ label: 'Request a trip' }]}
+        title="Book a trip"
+        description="Choose your places and dates. We confirm every booking ourselves, and nothing is paid online."
+        breadcrumbs={[{ label: 'Book a trip' }]}
       />
       <section className="wrap section-tight">
         {form.status === 'sent' ? (
-          <FormSent title="Your trip request is in" again="Request another trip" onAgain={form.reset}>
-            We will read it and reply to your email. Nothing is booked or paid yet.
+          <FormSent title={`Your booking number is ${form.result.code}`} again="Book another trip" onAgain={form.reset}>
+            Write it down. Your booking is waiting for us to confirm it. Use the number and your email to{' '}
+            <Link to={`/my-booking?code=${form.result.code}`} viewTransition className="link text-ink">check your booking</Link>.
           </FormSent>
         ) : (
           <form {...form.formProps} className="max-w-5xl space-y-12">
@@ -72,13 +73,14 @@ function PlanTrip() {
               <div className="mt-5 grid gap-6 sm:grid-cols-2">
                 <Field label="Name" type="text" autoComplete="name" {...form.field('name')} />
                 <Field label="Email" type="email" autoComplete="email" {...form.field('email')} />
+                <Field label="Phone or WhatsApp (optional)" type="tel" autoComplete="tel" {...form.field('phone')} />
                 <div className="sm:col-span-2">
                   <Field label="Anything else? (optional)" multiline rows={4} {...form.field('notes')} />
                 </div>
               </div>
             </fieldset>
 
-            <FormEnd form={form} label="Send request" note="We use your details only to answer this request." />
+            <FormEnd form={form} label="Book this trip" note="We use your details only for this booking." />
           </form>
         )}
       </section>
@@ -86,4 +88,4 @@ function PlanTrip() {
   )
 }
 
-export default PlanTrip
+export default Book

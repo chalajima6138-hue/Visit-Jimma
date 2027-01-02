@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { Plus } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import DestinationCard from '../components/DestinationCard'
-import Panorama from '../components/Panorama'
+import TourGrid from '../components/TourGrid'
 import Reviews from '../components/Reviews'
 import Button from '../components/Button'
 import DestinationMap from '../components/DestinationMap'
@@ -57,7 +57,7 @@ function Details({ place }) {
     ['Hours', confirmed(info.hoursStatus) && info.hoursStatus],
   ].filter(([, detail]) => detail)
   const askLocally = !confirmed(info.feeStatus) || !confirmed(info.hoursStatus)
-  const { tours } = useTours(place.slug)
+  const tours = useTours(place.slug)
 
   return (
     <>
@@ -69,9 +69,17 @@ function Details({ place }) {
         seed={place.slug}
         shared
         breadcrumbs={[{ label: 'Places', to: '/destinations' }, { label: place.name }]}
-        actions={<Button to={`/plan-a-trip?place=${place.slug}`}>Request a trip here</Button>}
+        actions={<Button to={`/book?place=${place.slug}`}>Book a trip here</Button>}
       />
-      {!place.image && <p className="wrap mt-3 text-sm text-muted">Photo coming soon</p>}
+      {!place.image && (
+        <p className="wrap mt-3 text-sm text-muted">
+          {place.photoLink ? (
+            <a href={place.photoLink.url} target="_blank" rel="noreferrer" className="link text-ink">{place.photoLink.label}</a>
+          ) : (
+            'Photo coming soon'
+          )}
+        </p>
+      )}
 
       <div className="wrap section-tight grid gap-x-16 gap-y-12 lg:grid-cols-12">
         <div className="lg:col-span-7">
@@ -136,9 +144,7 @@ function Details({ place }) {
       {tours.length > 0 && (
         <section className="wrap section-tight pt-0">
           <h2 className="t-section mb-8">Look around in 360°</h2>
-          <div className="space-y-6">
-            {tours.map((tour) => <Panorama key={tour.id} tour={tour} className="h-[24rem] md:h-[34rem]" />)}
-          </div>
+          <TourGrid tours={tours} />
         </section>
       )}
 

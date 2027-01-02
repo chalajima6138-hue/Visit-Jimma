@@ -1,4 +1,4 @@
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { createBrowserRouter, redirect, RouterProvider } from 'react-router-dom'
 import MainLayout from './layouts/MainLayout'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
@@ -20,7 +20,9 @@ const router = createBrowserRouter([
       { path: '/culture', lazy: page(() => import('./pages/Culture')) },
       { path: '/gallery', lazy: page(() => import('./pages/GalleryPage')) },
       { path: '/360-views', lazy: page(() => import('./pages/Views360')) },
-      { path: '/plan-a-trip', lazy: page(() => import('./pages/PlanTrip')) },
+      { path: '/book', lazy: page(() => import('./pages/Book')) },
+      { path: '/plan-a-trip', element: null, loader: ({ request }) => redirect(`/book${new URL(request.url).search}`) },
+      { path: '/my-booking', lazy: page(() => import('./pages/MyBooking')) },
       { path: '/travel-guide', lazy: page(() => import('./pages/TravelGuide')) },
       { path: '/about', lazy: page(() => import('./pages/About')) },
       { path: '/contact', lazy: page(() => import('./pages/Contact')) },

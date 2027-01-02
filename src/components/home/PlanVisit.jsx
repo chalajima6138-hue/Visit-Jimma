@@ -21,7 +21,7 @@ function PlanVisit() {
           ))}
         </dl>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button to="/plan-a-trip">Request a trip</Button>
+          <Button to="/book">Book a trip</Button>
           <Button variant="outline" to="/travel-guide">Travel guide</Button>
         </div>
       </div>
