@@ -66,9 +66,9 @@ function Destinations() {
   return (
     <>
       <PageHero
-        title="Places"
+        title="Destinations"
         description="Everything we cover in the city and the zone around it."
-        breadcrumbs={[{ label: 'Places' }]}
+        breadcrumbs={[{ label: 'Destinations' }]}
         actions={
           <>
             <Button variant="outline" to="/jimma-city">Jimma City</Button>

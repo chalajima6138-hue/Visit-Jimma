@@ -20,9 +20,9 @@ function Book() {
   return (
     <>
       <PageHero
-        title="Book a trip"
+        title="Book the trip"
         description="Choose your places and dates. We confirm every booking ourselves, and nothing is paid online."
-        breadcrumbs={[{ label: 'Book a trip' }]}
+        breadcrumbs={[{ label: 'Book the trip' }]}
       />
       <section className="wrap section-tight">
         {form.status === 'sent' ? (

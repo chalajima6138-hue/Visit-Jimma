@@ -54,3 +54,12 @@ Coffee plant in Dedo
   Creator: Sadu (iNaturalist)
   Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
   Source: https://www.inaturalist.org/observations/350610828
+
+3D landscape stills of Mount Maigudo, Qooraa Mountain and Jiren Mountain
+  Files: mount-maigudo-3d.jpg, qooraa-mountain-3d.jpg, jiren-mountain-3d.jpg
+  Creator: Rendered for this site, with brightness and contrast adjusted
+  Imagery: Sentinel-2 cloudless (https://s2maps.eu) by EOX IT Services GmbH
+    (contains modified Copernicus Sentinel data 2016 and 2017)
+  Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Heights: Terrain Tiles by Mapzen, with NASA SRTM data
+  Source: https://registry.opendata.aws/terrain-tiles/

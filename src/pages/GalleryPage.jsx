@@ -17,10 +17,10 @@ function GalleryPage() {
   return (
     <>
       <PageHero
-        title="Gallery"
+        title="Photo gallery"
         description="Streets, markets, coffee and hills."
-        actions={<Button variant="outline" to="/360-views">360° views</Button>}
-        breadcrumbs={[{ label: 'Gallery' }]}
+        actions={<Button variant="outline" to="/digital-resources">360° and 3D views</Button>}
+        breadcrumbs={[{ label: 'Photo gallery' }]}
       />
 
       <section className="wrap section-tight">

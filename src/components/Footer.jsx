@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
 import Logo from './Logo'
-import { NAV_ITEMS } from '../data/navigation'
+import { CHECK_BOOKING, NAV_ITEMS } from '../data/navigation'
 
 const GROUPS = NAV_ITEMS.filter((item) => item.children)
 const YEAR = new Date().getFullYear()
-const SINGLES = NAV_ITEMS.filter((item) => !item.children)
+const SINGLES = [...NAV_ITEMS.filter((item) => !item.children), CHECK_BOOKING]
 
 function Footer() {
   return (
@@ -14,7 +14,7 @@ function Footer() {
           <Logo />
           <p className="mt-4 max-w-[30ch] leading-relaxed text-white/80">Your guide to Jimma City and the Jimma Zone.</p>
         </div>
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-8 md:grid-cols-5">
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-8 md:grid-cols-3">
           {[...GROUPS, { label: 'Visit Jimma', children: SINGLES }].map((group) => (
             <div key={group.label}>
               <h2 className="font-sans font-semibold">{group.label}</h2>

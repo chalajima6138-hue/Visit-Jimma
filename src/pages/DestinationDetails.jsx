@@ -68,8 +68,8 @@ function Details({ place }) {
         imageAlt={place.alt}
         seed={place.slug}
         shared
-        breadcrumbs={[{ label: 'Places', to: '/destinations' }, { label: place.name }]}
-        actions={<Button to={`/book?place=${place.slug}`}>Book a trip here</Button>}
+        breadcrumbs={[{ label: 'Destinations', to: '/destinations' }, { label: place.name }]}
+        actions={<Button to={`/book?place=${place.slug}`}>Book the trip</Button>}
       />
       {!place.image && (
         <p className="wrap mt-3 text-sm text-muted">
@@ -143,7 +143,7 @@ function Details({ place }) {
 
       {tours.length > 0 && (
         <section className="wrap section-tight pt-0">
-          <h2 className="t-section mb-8">Look around in 360°</h2>
+          <h2 className="t-section mb-8">See it in 360° and 3D</h2>
           <TourGrid tours={tours} />
         </section>
       )}

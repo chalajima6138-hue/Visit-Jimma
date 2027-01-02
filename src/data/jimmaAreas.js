@@ -117,7 +117,7 @@ export const JIMMA_AREAS = [
     coffeeAndAgriculture:
       'Major Coffea arabica heartland with traditional semi-forest coffee agroforestry and cooperative washing stations.',
     relatedSlugs: ['choche-coffee-heritage', 'gomma-waterfalls-caves'],
-    verificationNote: 'Attractions verified via Gomma District Administration (gommaworeda.com); exact site GPS pending.',
+    verificationNote: 'Attractions verified via Gomma District Administration; exact site GPS pending.',
   },
   {
     id: 'dedo',
@@ -139,7 +139,7 @@ export const JIMMA_AREAS = [
     coffeeAndAgriculture:
       'Highland cereal crops, enset, honey production, and mid-altitude coffee cultivation.',
     relatedSlugs: ['dungee-lake-dedo'],
-    verificationNote: 'Attractions verified via Dedo District Administration (dedoworeda.com); coordinates need local survey.',
+    verificationNote: 'Attractions verified via Dedo District Administration; coordinates need local survey.',
   },
   {
     id: 'manna',

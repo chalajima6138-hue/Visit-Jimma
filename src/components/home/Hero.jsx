@@ -51,7 +51,7 @@ function Hero() {
           </p>
           <div className="hero-actions mt-7 flex max-w-[30rem] flex-col gap-3">
             <Button variant="light" to="/destinations">See the places</Button>
-            <Button variant="outlineLight" to="/book">Book a trip</Button>
+            <Button variant="outlineLight" to="/book">Book the trip</Button>
           </div>
         </div>
         <button

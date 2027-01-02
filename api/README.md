@@ -47,7 +47,7 @@ site does not send emails or take payments, so look at the admin page often.
 Open the admin page, choose "360° pictures", pick the place and upload. The
 picture must be a JPG, PNG or WebP that is exactly twice as wide as it is tall,
 at least 2000 pixels wide and under 40 MB. 6000 × 3000 JPG is a good size. It
-shows on the 360° page, on the place's own page and on the home page.
+shows on the Digital resources page, on the place's own page and on the home page.
 
 The free Atlas cluster holds 512 MB, so about 80 pictures of 6 MB.
 
